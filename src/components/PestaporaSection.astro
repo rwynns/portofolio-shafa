@@ -67,9 +67,12 @@ const feedLayers = [
 
     <div class="pestapora__stories" role="img" aria-label="Festival Stories showing the Atsiri booth, products and visitors">
         <div class="pestapora__stories-art">
-            <Image class="pestapora__stories-basket" src={storiesBasket} alt="" />
+            <Image class="pestapora__stories-basket" src={storiesBasket} alt=""
+                widths={[480, 768, 1120, 1600, storiesBasket.width]}
+                sizes="auto, (max-width: 860px) min(97vw, 616px), 55vw" />
             {storyFrames.map(({ image, x, y }) => (
-                <Image src={image} alt="" data-highlight="stories" style={{
+                <Image src={image} alt="" data-highlight="stories" widths={[180, 320, image.width]}
+                    sizes={`auto, ${55 * image.width / storiesBasket.width}vw`} style={{
                     left: `${100 * x / storiesBasket.width}%`,
                     top: `${100 * y / storiesBasket.height}%`,
                     width: `${100 * image.width / storiesBasket.width}%`,
@@ -81,7 +84,9 @@ const feedLayers = [
 
     <div class="pestapora__feeds" role="img" aria-label="Instagram feed artwork for the body mist launch and festival recap, arranged around a September calendar">
         {feedLayers.map(({ image, x, y, width, post }) => (
-            <Image src={image} alt="" data-highlight={post} style={{
+            <Image src={image} alt="" data-highlight={post}
+                widths={[240, 400, 640, 960, image.width]}
+                sizes={`auto, (max-width: 860px) min(${100 * width / 810}vw, ${464 * width / 810}px), ${42.19 * width / 810}vw`} style={{
                 left: `${x / 8.1}%`,
                 top: `${y / 10.8}%`,
                 width: `${width / 8.1}%`,

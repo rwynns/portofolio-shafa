@@ -40,7 +40,7 @@ All commands are run from the root of the project, from a terminal:
 
 ## Social sharing
 
-Set `PUBLIC_SITE_URL` to the final public homepage URL in `.env` or in your hosting provider's build environment before running `npm run build`. The build uses that URL for the canonical link and the Open Graph image at `/share-preview.png`.
+The canonical link and Open Graph image at `/share-preview.jpg` use the production URL in `astro.config.mjs`. Set `PUBLIC_SITE_URL` in `.env` or in the hosting provider's build environment to override it for another domain.
 
 ## 👀 Want to learn more?
 

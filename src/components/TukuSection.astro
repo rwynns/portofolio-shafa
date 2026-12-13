@@ -37,7 +37,9 @@ const photos = [
 
     <div class="tuku__display" role="img" aria-label="ATSIRI and TUKU banners above an illustrated display of the three collaboration products">
         <Image class="tuku__banner" src={banner} alt="" />
-        <Image class="tuku__stand" src={display} alt="" />
+        <Image class="tuku__stand" src={display} alt=""
+            widths={[640, 960, 1280, 1920, display.width]}
+            sizes="auto, (max-width: 860px) min(139vw, 809px), 62.24vw" />
     </div>
 
     <ul class="tuku__photos" role="list" aria-label="TUKU project photography">

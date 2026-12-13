@@ -27,7 +27,17 @@ const pageDescription =
 const publicSiteUrl = import.meta.env.PUBLIC_SITE_URL;
 const siteUrl = publicSiteUrl ? new URL(publicSiteUrl) : Astro.site;
 const canonicalUrl = siteUrl && new URL(Astro.url.pathname, siteUrl);
-const shareImageUrl = canonicalUrl && new URL("/share-preview.png", canonicalUrl);
+const shareImageUrl = canonicalUrl && new URL("/share-preview.jpg", canonicalUrl);
+
+// Match the hero's portrait-layout breakpoints and image widths in the CSS below.
+const portraitLayout = ["(max-width: 760px)", "(max-aspect-ratio: 6/5)"];
+const portraitSizes = [
+    ...portraitLayout.map((condition) => `(max-height: 740px) and ${condition} 45.1svh`),
+    ...portraitLayout.map((condition) => `${condition} min(48.7svh, 106.5vw)`),
+    "min(80svh, calc(90.2svh - 87px))",
+].join(", ");
+const starSizes = (mobileWidth: string, desktopWidth: string) =>
+    [...portraitLayout.map((condition) => `${condition} ${mobileWidth}`), desktopWidth].join(", ");
 
 // Frames 113 and 114 share the same cutout centers on the 1920 × 1080 canvas.
 // Each cutout turns around its ink center between the two poses.
@@ -153,7 +163,7 @@ function letterStyle({
                 <link rel="canonical" href={canonicalUrl.href} />
                 <meta property="og:url" content={canonicalUrl.href} />
                 <meta property="og:image" content={shareImageUrl.href} />
-                <meta property="og:image:type" content="image/png" />
+                <meta property="og:image:type" content="image/jpeg" />
                 <meta property="og:image:width" content="1200" />
                 <meta property="og:image:height" content="630" />
                 <meta
@@ -185,6 +195,8 @@ function letterStyle({
                     src={paper}
                     alt=""
                     width={1920}
+                    widths={[640, 960, 1280, 1920]}
+                    sizes="100vw"
                     loading="eager"
                 />
                 <Image
@@ -192,6 +204,8 @@ function letterStyle({
                     src={yellowStar}
                     alt=""
                     width={960}
+                    widths={[240, 400, 640, 800, 960]}
+                    sizes={starSizes("min(49vw, 33svh)", "35.6vw")}
                     loading="eager"
                 />
                 <Image
@@ -199,6 +213,8 @@ function letterStyle({
                     src={portrait}
                     alt="Shafana Daffa memegang tanaman dalam pot."
                     width={1440}
+                    widths={[432, 640, 864, 1080, 1440]}
+                    sizes={portraitSizes}
                     priority
                 />
                 <Image
@@ -206,6 +222,8 @@ function letterStyle({
                     src={blueStar}
                     alt=""
                     width={1152}
+                    widths={[240, 432, 640, 864, 1152]}
+                    sizes={starSizes("min(52vw, 36svh)", "35vw")}
                     loading="eager"
                 />
 
