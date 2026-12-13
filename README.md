@@ -38,6 +38,10 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## Social sharing
+
+Set `PUBLIC_SITE_URL` to the final public homepage URL in `.env` or in your hosting provider's build environment before running `npm run build`. The build uses that URL for the canonical link and the Open Graph image at `/share-preview.png`.
+
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

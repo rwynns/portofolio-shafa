@@ -1,0 +1,187 @@
+---
+import { Image } from "astro:assets";
+import paper from "../assets/images/background.png";
+
+// Letter centers and cutout dimensions on the reference's 1920 × 1080 grid.
+const letters = [
+    { glyph: "P", x: 435, y: 338, size: 318, edge: 47, angle: 11 },
+    { glyph: "R", x: 628, y: 360, size: 222, edge: 36, angle: -11 },
+    { glyph: "O", x: 810, y: 320, size: 302, edge: 43, angle: 9 },
+    { glyph: "J", x: 1011, y: 393, size: 240, edge: 47, angle: 12 },
+    { glyph: "E", x: 1180, y: 325, size: 200, edge: 40, angle: -8 },
+    { glyph: "C", x: 1352, y: 352, size: 261, edge: 49, angle: -1 },
+    { glyph: "T", x: 1530, y: 317, size: 237, edge: 35, angle: 8 },
+    { glyph: "W", x: 738, y: 655, size: 269, edge: 37, angle: -9 },
+    { glyph: "O", x: 921, y: 709, size: 225, edge: 33, angle: -11 },
+    { glyph: "R", x: 1081, y: 688, size: 205, edge: 38, angle: 0 },
+    { glyph: "K", x: 1239, y: 670, size: 218, edge: 35, angle: 3 },
+];
+
+import { projects } from "../data/projects";
+---
+
+<section
+    id="project-work"
+    class="project-cover"
+    aria-labelledby="project-work-heading"
+    data-cutout-animation="0.4"
+>
+    <Image class="project-cover__paper" src={paper} alt="" width={1920} />
+
+    <div class="project-cover__artwork">
+        <h2 id="project-work-heading" class="project-cover__title" aria-label="Project Work">
+            {letters.map(({ glyph, x, y, size, edge, angle }, index) => (
+                <span
+                    class="project-cover__letter"
+                    aria-hidden="true"
+                    style={{
+                        "--x": x - 960,
+                        "--y": y,
+                        "--size": size,
+                        "--edge": edge,
+                        "--angle": `${angle}deg`,
+                        // The wave travels across PROJECT, then back across WORK.
+                        "--beat": index < 7 ? index : 17 - index,
+                    }}
+                ><span class="project-cover__glyph">{glyph}</span></span>
+            ))}
+        </h2>
+
+        <ul class="project-cover__projects" role="list">
+            {projects.map(({ name, href }, index) => (
+                <li>
+                    {index > 0 && <span aria-hidden="true">|</span>}
+                    <a href={href}>{name}</a>
+                </li>
+            ))}
+        </ul>
+    </div>
+</section>
+
+<style>
+    .project-cover {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        place-items: center;
+        container-type: size;
+        height: 100svh;
+        overflow: clip;
+        background: #efeeeb;
+    }
+
+    .project-cover__paper {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .project-cover__artwork {
+        --unit: min(calc(100cqw / 1920), calc(100cqh / 1080));
+        position: relative;
+        width: 100%;
+        height: calc(1080 * var(--unit));
+    }
+
+    .project-cover__title {
+        margin: 0;
+        color: #eea117;
+        font: 400 1rem/1 "Alphakind", sans-serif;
+    }
+
+    .project-cover__letter {
+        position: absolute;
+        top: calc(var(--y) * var(--unit));
+        left: calc(50% + var(--x) * var(--unit));
+        font-size: calc(var(--size) * var(--unit));
+        transform: translate(-50%, -50%) rotate(var(--angle));
+    }
+
+    .project-cover__glyph {
+        display: block;
+        text-box: trim-both cap alphabetic;
+        -webkit-text-stroke: calc(2 * var(--edge) * var(--unit)) #fff;
+        paint-order: stroke fill;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .project-cover[data-ready] .project-cover__glyph {
+            animation: project-paper-lift 2.35s steps(1, end) calc(var(--beat) * 85ms) infinite paused;
+        }
+
+        .project-cover[data-playing] .project-cover__glyph {
+            animation-play-state: running;
+        }
+    }
+
+    @keyframes project-paper-lift {
+        0%, 35%, 100% {
+            transform: none;
+        }
+
+        11% {
+            transform: translateY(calc(-14 * var(--unit))) rotate(-4deg);
+        }
+
+        18% {
+            transform: translateY(calc(-32 * var(--unit))) rotate(-9deg);
+        }
+
+        25% {
+            transform: translateY(calc(5 * var(--unit))) rotate(4deg);
+        }
+    }
+
+    .project-cover__projects {
+        --project-gap: clamp(0.4rem, calc(67 * var(--unit)), 4.5rem);
+        position: absolute;
+        top: calc(931 * var(--unit));
+        left: 50%;
+        display: flex;
+        justify-content: center;
+        gap: var(--project-gap);
+        width: max-content;
+        max-width: calc(100% - 2rem);
+        margin: 0;
+        padding: 0;
+        transform: translate(-50%, -50%);
+        list-style: none;
+        color: #111;
+        font: 400 clamp(1rem, calc(41 * var(--unit)), 3.2rem)/1.1 "Ugly Dave", cursive;
+    }
+
+    .project-cover__projects li {
+        display: flex;
+        gap: var(--project-gap);
+        white-space: nowrap;
+    }
+
+    .project-cover__projects a {
+        color: inherit;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.22em;
+    }
+
+    .project-cover__projects a:is(:hover, :focus-visible) {
+        background-color: rgb(246 185 50 / 35%);
+    }
+
+    @media (max-aspect-ratio: 6/5) {
+        .project-cover__artwork {
+            --unit: min(calc(100cqw / 1480), calc(100cqh / 1080));
+        }
+    }
+
+    @media (max-width: 560px) {
+        .project-cover__projects {
+            --project-gap: clamp(0.3rem, 2vw, 0.85rem);
+            top: auto;
+            bottom: 0;
+            transform: translateX(-50%);
+            font-size: clamp(0.875rem, 4.3vw, 1.45rem);
+        }
+    }
+</style>

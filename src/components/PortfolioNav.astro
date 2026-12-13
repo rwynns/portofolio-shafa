@@ -1,0 +1,287 @@
+---
+import { Image } from "astro:assets";
+import star from "../assets/images/star-1.png";
+import { accounts } from "../data/instagramAccounts";
+import { projects } from "../data/projects";
+
+const groups = [
+    {
+        title: "Social Media",
+        links: [
+            { href: "#personal-social-media", label: "Personal Social Media" },
+            { href: "#instagram-insight", label: "Instagram Insights" },
+            ...accounts.map(({ slug, name }) => ({ href: `#instagram-${slug}`, label: name })),
+        ],
+    },
+    {
+        title: "Projects",
+        links: [{ href: "#project-work", label: "All Projects" }, ...projects],
+    },
+];
+---
+
+<nav aria-label="Portfolio" lang="en">
+    <a class="home" href="#home" aria-label="Back to top">
+        <Image src={star} alt="" width={84} />
+    </a>
+    <button class="toggle" aria-expanded="false" aria-controls="chapters">
+        Menu
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 7h18M1 13h14"/></svg>
+    </button>
+    <div id="chapters">
+        <header>
+            Explore my work
+            <button aria-label="Close menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+        </header>
+        <a href="#about">About</a>
+        {groups.map(({ title, links }) => (
+            <details name="portfolio">
+                <summary>{title}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+                <div class="choices">
+                    {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+                </div>
+            </details>
+        ))}
+        <a href="#photography">Photography</a>
+        <a href="#contact">Contact</a>
+    </div>
+    <a class="contact" href="#contact">Contact
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg>
+    </a>
+</nav>
+
+<script>
+    const chapters = document.getElementById("chapters")!;
+    const nav = chapters.closest("nav")!;
+    const toggle = nav.querySelector("button")!;
+    const groups = chapters.querySelectorAll("details");
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>("a")];
+    const targets = [...new Set(links.map(link => document.querySelector(link.hash)!))];
+
+    function closeMenu() {
+        toggle.setAttribute("aria-expanded", "false");
+        groups.forEach(group => group.open = false);
+    }
+
+    toggle.onclick = () => {
+        if (toggle.getAttribute("aria-expanded") === "true") closeMenu();
+        else {
+            toggle.setAttribute("aria-expanded", "true");
+            chapters.scrollTop = 0;
+            chapters.querySelector("button")!.focus();
+        }
+    };
+    chapters.querySelector("button")!.onclick = () => {
+        closeMenu();
+        toggle.focus();
+    };
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+        const expanded = chapters.querySelector<HTMLDetailsElement>("details[open]");
+        if (expanded) {
+            expanded.open = false;
+            expanded.querySelector("summary")!.focus();
+        } else if (toggle.getAttribute("aria-expanded") === "true") {
+            closeMenu();
+            toggle.focus();
+        }
+    });
+    document.addEventListener("click", event => {
+        const target = event.target as Element;
+        if (!nav.contains(target) || target.closest("a")) closeMenu();
+    });
+    document.addEventListener("focusin", event => {
+        if (!nav.contains(event.target as Node)) closeMenu();
+    });
+
+    let active: Element | undefined;
+    function update() {
+        const y = Math.max(0, scrollY);
+        const end = y + innerHeight >= document.documentElement.scrollHeight - 2;
+        const current = end ? targets.at(-1) : targets.findLast(section =>
+            section.getBoundingClientRect().top <= innerHeight * .35);
+        if (active !== current) {
+            active = current;
+            for (const link of links) {
+                if (link.hash === "#" + active?.id) link.setAttribute("aria-current", "location");
+                else link.removeAttribute("aria-current");
+            }
+        }
+        nav.toggleAttribute("data-compact", y > 80);
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", () => {
+        if (getComputedStyle(toggle).display === "none") closeMenu();
+        update();
+    });
+    window.addEventListener("load", update);
+    update();
+</script>
+
+<style>
+    :global(html) { scroll-padding-top: 84px; }
+    :global(::selection) { background: #ffc23d; color: #171616; }
+    :global(:focus-visible) { outline: 3px solid #005797; outline-offset: 3px; }
+    nav, .choices, #chapters {
+        display: flex;
+        align-items: center;
+    }
+    nav, .choices {
+        background: #fffdf6;
+        border: 1px solid #30291fc2;
+        box-shadow: 2px 4px 6px #37220926;
+    }
+    nav {
+        position: fixed;
+        z-index: 100;
+        top: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 50px;
+        padding: 4px 7px;
+        color: #171616;
+        font: 500 1rem/1.25 "Suisse Intl", sans-serif;
+        white-space: nowrap;
+    }
+    nav[data-compact] {
+        padding: 1px 4px;
+        font-size: .9375rem;
+    }
+    a, button, summary {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: .35rem;
+        padding: 0 .9rem;
+        min-height: 44px;
+        color: inherit;
+        font: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        text-decoration: none;
+        isolation: isolate;
+    }
+    summary::-webkit-details-marker { display: none; }
+    svg { width: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    details[open] summary svg { transform: rotate(180deg); }
+    .home { padding: 0 6px; }
+    .home img {
+        width: 37px;
+        height: auto;
+        /* The star sits above the center of its transparent canvas. */
+        translate: 0 15%;
+        transform-origin: 50% 35%;
+    }
+    .contact { padding-inline: 1.15rem; margin-left: .35rem; }
+    .contact::before, #chapters a::before, summary::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 25% .55rem;
+        transform: rotate(-2deg) scaleX(0);
+        transform-origin: left;
+        background: #ffc23d;
+        clip-path: polygon(1% 7%,99% 0,98% 20%,100% 67%,98% 98%,0 95%,2% 62%);
+    }
+    #chapters [aria-current]::before, details:has([aria-current]) summary::before,
+    details[open] summary::before { transform: rotate(-2deg); }
+    .contact::before {
+        inset: 2px 0;
+        transform: rotate(-2deg);
+        clip-path: none;
+        border-radius: 40px;
+    }
+    .contact[aria-current]::before { background: #ffb01e; }
+    @media (hover: hover) {
+        :is(a:not(.home), summary):hover::after {
+            content: "";
+            position: absolute;
+            bottom: .48rem;
+            left: .85rem;
+            right: .85rem;
+            height: 4px;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            transform: rotate(-2deg);
+        }
+        .home:hover img { transform: rotate(12deg); }
+    }
+    details { position: relative; }
+    .choices {
+        position: absolute;
+        top: calc(100% + 14px);
+        left: 50%;
+        transform: translateX(-50%);
+        flex-direction: column;
+        align-items: start;
+        padding: .5rem;
+        border-radius: 15px;
+        max-height: calc(100dvh - 115px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+    header, .toggle, #chapters > a:last-child { display: none; }
+
+    @media (max-width: 760px), (max-aspect-ratio: 6/5) {
+        :global(html) { scroll-padding: 0 0 94px; }
+        :global(#contact) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+        nav {
+            top: auto;
+            bottom: calc(16px + env(safe-area-inset-bottom));
+        }
+        .toggle, header, #chapters > a:last-child { display: flex; }
+        .toggle { padding-inline: 1.15rem; }
+        #chapters {
+            display: none;
+            position: absolute;
+            bottom: calc(100% + 12px);
+            width: min(92vw, 400px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fffdf6;
+            border: 1px solid #30291fc2;
+            box-shadow: 2px 5px 15px #37220930;
+            border-radius: 16px;
+            padding: 12px;
+            box-sizing: border-box;
+            max-height: calc(100dvh - 110px - env(safe-area-inset-bottom));
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        .toggle[aria-expanded="true"] + #chapters { display: block; }
+        header {
+            font: 400 2rem/1 "Ugly Dave", cursive;
+            align-items: center;
+            justify-content: space-between;
+            padding: .25rem 0 .6rem .8rem;
+        }
+        header button { font-size: 1.2rem; }
+        #chapters > a, summary {
+            justify-content: space-between;
+            font-size: 1.15rem;
+            min-height: 50px;
+            border-top: 1px solid #30291f2e;
+        }
+        #chapters a::before, summary::before { right: auto; width: 7em; }
+        .choices {
+            position: static;
+            transform: none;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            max-height: none;
+            padding: 0 0 .45rem .7rem;
+            white-space: normal;
+        }
+        .choices a { justify-content: start; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        :global(html) { scroll-behavior: smooth; }
+        nav { transition: padding .2s ease-out, font-size .2s ease-out; animation: arrive .42s ease-out; }
+        #chapters a::before, summary::before { transition: transform .2s ease-out; }
+        .toggle[aria-expanded="true"] + #chapters { animation: arrive .22s ease-out; }
+        @keyframes arrive { from { opacity: .35; translate: 0 12px; } }
+    }
+</style>

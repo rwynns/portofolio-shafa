@@ -1,0 +1,274 @@
+---
+import { Image } from "astro:assets";
+import background from "../assets/images/tuku/background.png";
+import banner from "../assets/images/tuku/banner.png";
+import display from "../assets/images/tuku/display.png";
+import logo from "../assets/images/tuku/logo-tuku.png";
+import photoOne from "../assets/images/tuku/tuku-photo-01.png";
+import photoTwo from "../assets/images/tuku/tuku-photo-02.png";
+import photoThree from "../assets/images/tuku/tuku-photo-03.png";
+import photoFour from "../assets/images/tuku/tuku-photo-04.png";
+import photoFive from "../assets/images/tuku/tuku-photo-05.png";
+
+// Frame positions on the 1920 × 1080 Figma export.
+const photos = [
+    { image: photoOne, x: 14, y: 718, label: "Meet Aroma 2015", url: "https://www.instagram.com/p/DMfOSo6xHbk/?img_index=1" },
+    { image: photoTwo, x: 199, y: 551, alt: "Aromates exhibition display with products on wooden plinths" },
+    { image: photoThree, x: 443, y: 693, label: "In stores now", url: "https://www.instagram.com/p/DMjvp_Cx47V/" },
+    { image: photoFour, x: 676, y: 595, label: "Launch night", url: "https://www.instagram.com/p/DMIH5qfPouG/?img_index=1" },
+    { image: photoFive, x: 929, y: 522, label: "Behind the collaboration", url: "https://www.instagram.com/p/DMaD8lMRWZC/" },
+];
+---
+
+<section id="tuku" class="tuku" aria-labelledby="tuku-title">
+    <Image class="tuku__background" src={background} alt="" width={1920} />
+    <div class="tuku__intro">
+        <h2 id="tuku-title" aria-label="ATSIRI bersama TUKU">
+            <span>ATSIRI bersama</span>
+            <Image src={logo} alt="" />
+        </h2>
+        <p>
+            Rumah Atsiri Indonesia teamed up with TUKU to launch three special products:
+            hand sanitizer, hand wash, and perfume, all inspired by TUKU's signature scent.
+            During the launch, I was involved in product photography for the catalog and
+            capturing moments from the event to share through Instagram Stories and Feed posts.
+        </p>
+    </div>
+
+    <div class="tuku__display" role="img" aria-label="ATSIRI and TUKU banners above an illustrated display of the three collaboration products">
+        <Image class="tuku__banner" src={banner} alt="" />
+        <Image class="tuku__stand" src={display} alt="" />
+    </div>
+
+    <ul class="tuku__photos" role="list" aria-label="TUKU project photography">
+        {photos.map(({ image, x, y, label, url, alt }) => (
+            <li style={{
+                "--left": `${100 * x / 1920}%`,
+                "--top": `${100 * y / 1080}%`,
+                "--width": `${100 * image.width / 3840}%`,
+            }}>
+                {url ? (
+                    <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} on Instagram (opens in a new tab)`}>
+                        <Image src={image} alt="" />
+                        <span class="tuku__caption">{label} <span aria-hidden="true">↗</span></span>
+                    </a>
+                ) : <Image src={image} alt={alt} />}
+            </li>
+        ))}
+    </ul>
+</section>
+
+<style>
+    .tuku {
+        position: relative;
+        isolation: isolate;
+        container-type: inline-size;
+        overflow: clip;
+        aspect-ratio: 16 / 9;
+        background: #e9dfd4;
+        color: #231a14;
+    }
+
+    .tuku__background {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .tuku__intro {
+        position: absolute;
+        top: 8.33%;
+        left: 4.17%;
+        width: 54.2%;
+    }
+
+    .tuku__intro h2 {
+        display: flex;
+        align-items: center;
+        gap: 0.62em;
+        margin: 0 0 4.15cqw;
+        font: 400 2.55cqw/1 "Atsiri Sans", sans-serif;
+    }
+
+    .tuku__intro h2 img {
+        width: 7.5cqw;
+        height: auto;
+    }
+
+    .tuku__intro p {
+        margin: 0;
+        font: 400 max(1rem, 1.56cqw)/1.3 "Suisse Intl", sans-serif;
+    }
+
+    .tuku__display,
+    .tuku__photos {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .tuku__display img {
+        position: absolute;
+        height: auto;
+    }
+
+    .tuku__banner {
+        top: 0;
+        right: 1.56%;
+        width: 36.59%;
+    }
+
+    .tuku__stand {
+        right: 0;
+        bottom: 0;
+        width: 62.24%;
+    }
+
+    .tuku__photos {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .tuku__photos li {
+        position: absolute;
+        top: var(--top);
+        left: var(--left);
+        width: var(--width);
+    }
+
+    .tuku__photos li:has(a:is(:hover, :focus-visible)) {
+        z-index: 1;
+    }
+
+    .tuku__photos img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .tuku__photos a {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        align-items: end;
+        color: inherit;
+        pointer-events: auto;
+        text-decoration: none;
+    }
+
+    .tuku__photos a:focus-visible {
+        outline: 2px solid #654224;
+        outline-offset: 3px;
+    }
+
+    .tuku__photos a img,
+    .tuku__caption {
+        grid-area: 1 / 1;
+    }
+
+    .tuku__caption {
+        z-index: 0;
+        max-width: calc(100% - 0.45rem);
+        padding: 0.32em 0.46em;
+        margin-bottom: 2.5%;
+        background: #f5e9d1;
+        box-shadow: 0 2px 4px rgb(49 31 17 / 23%);
+        font: 600 clamp(0.75rem, 0.89cqw, 1.125rem)/1.15 "Suisse Intl", sans-serif;
+        text-align: center;
+        text-decoration-color: transparent;
+        text-decoration-line: underline;
+        text-underline-offset: 0.16em;
+    }
+
+    .tuku__photos a:is(:hover, :focus-visible, :active) img {
+        filter: drop-shadow(0 0.2rem 0.4rem rgb(131 82 28 / 42%)) brightness(1.11) sepia(0.13);
+    }
+
+    .tuku__photos a:is(:hover, :focus-visible, :active) .tuku__caption {
+        background: #ffefc9;
+        text-decoration-color: currentColor;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .tuku__photos a img {
+            filter: drop-shadow(0 0.2rem 0.4rem rgb(131 82 28 / 0%)) brightness(1) sepia(0);
+            transition: filter 180ms ease-out;
+        }
+
+        .tuku__caption {
+            transition: background-color 180ms ease-out, text-decoration-color 180ms ease-out;
+        }
+    }
+
+    @media (max-width: 860px) {
+        .tuku {
+            aspect-ratio: auto;
+            padding: clamp(1.25rem, 6vw, 3rem);
+        }
+
+        .tuku__background {
+            object-position: 53% top;
+        }
+
+        .tuku__intro,
+        .tuku__display,
+        .tuku__photos {
+            position: relative;
+            inset: auto;
+        }
+
+        .tuku__intro {
+            width: 100%;
+        }
+
+        .tuku__intro h2 {
+            margin-bottom: 1rem;
+            font-size: clamp(1.2rem, 5cqw, 2.25rem);
+        }
+
+        .tuku__intro h2 img {
+            width: clamp(3.5rem, 16cqw, 6.5rem);
+        }
+
+        .tuku__intro p {
+            max-width: 60ch;
+        }
+
+        .tuku__display {
+            width: min(100%, 32rem);
+            aspect-ratio: 725 / 1080;
+            margin: 1.5rem auto 0;
+        }
+
+        .tuku__banner {
+            right: 0;
+            width: 97%;
+        }
+
+        .tuku__stand {
+            width: 158%;
+        }
+
+        .tuku__photos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: center;
+            gap: 0.75rem;
+            width: min(100%, 34rem);
+            margin: 0.75rem auto 0;
+        }
+
+        .tuku__photos li {
+            position: static;
+            width: auto;
+        }
+
+        .tuku__caption {
+            font-size: clamp(0.75rem, 3.2cqw, 1rem);
+        }
+    }
+</style>

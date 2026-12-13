@@ -1,0 +1,327 @@
+---
+import { Image } from "astro:assets";
+import background from "../assets/images/artjog/background.png";
+import wordmark from "../assets/images/artjog/logo-horizontal.png";
+import stackedLogo from "../assets/images/artjog/logo-vertikal.png";
+import paper from "../assets/images/artjog/paper.png";
+import booth2025 from "../assets/images/artjog/artjog-2025-01.png";
+import travelSet2025 from "../assets/images/artjog/artjog-2025-02.png";
+import weton2025 from "../assets/images/artjog/artjog-2025-03.png";
+import booth2026 from "../assets/images/artjog/artjog-2026-01.png";
+import visitors2026 from "../assets/images/artjog/artjog-2026-02.png";
+import fragrance2026 from "../assets/images/artjog/artjog-2026-03.png";
+
+const exhibition2026 = "https://www.instagram.com/p/DaiEeNwlHq8/?img_index=1";
+const galleries = [
+    {
+        year: 2026,
+        photos: [
+            { image: booth2026, label: "The Atsiri booth", url: exhibition2026 },
+            { image: visitors2026, label: "Visitors at the Atsiri display", url: exhibition2026 },
+            { image: fragrance2026, label: "Fragrance bottles at the Atsiri booth", url: exhibition2026 },
+        ],
+    },
+    {
+        year: 2025,
+        photos: [
+            { image: booth2025, label: "The Atsiri booth", url: "https://www.instagram.com/p/DLKRd7mxYAq/?img_index=1" },
+            { image: travelSet2025, label: "Jawa Travel Set", url: "https://www.instagram.com/p/DLUkrM-PmI1/?img_index=3" },
+            { image: weton2025, label: "Weton fragrance blending", url: "https://www.instagram.com/p/DLPY75txjYc/?img_index=4" },
+        ],
+    },
+];
+---
+
+<section id="artjog" class="artjog" aria-labelledby="artjog-title">
+    <Image class="artjog__background" src={background} alt="" width={1920} widths={[768, 1280, 1920, 2560]} sizes="100vw" />
+
+    <div class="artjog__intro">
+        <h2 id="artjog-title">
+            <span>ATSIRI at</span>
+            <Image src={wordmark} alt="ARTJOG" />
+        </h2>
+        <p>
+            As part of Atsiri's participation in ARTJOG 2025 and 2026, I documented
+            the merchandise booth and captured the event's atmosphere through photography
+            and video. I also created Instagram Stories to share real-time updates,
+            bringing the on-ground experience to Atsiri's online audience and highlighting
+            the brand's presence at the art exhibition.
+        </p>
+    </div>
+
+    <div class="artjog__galleries">
+        {galleries.map(({ year, photos }) => (
+            <div class="artjog__gallery">
+                <h3 id={`artjog-${year}`} class="artjog__year">
+                    <Image class="artjog__paper" src={paper} alt="" />
+                    <Image class="artjog__wordmark" src={wordmark} alt="ARTJOG" />
+                    <span>{year}</span>
+                </h3>
+                <ul class="artjog__photos" role="list" aria-labelledby={`artjog-${year}`}>
+                    {photos.map(({ image, label, url }) => (
+                        <li>
+                            <a class="artjog__frame" href={url} target="_blank" rel="noopener noreferrer"
+                                aria-label={`${label} at ARTJOG ${year} on Instagram (opens in a new tab)`}>
+                                <Image class="artjog__photo" src={image} alt="" width={580} />
+                                <span class="artjog__open" aria-hidden="true">
+                                    Instagram
+                                    <svg viewBox="0 0 16 16" fill="none">
+                                        <path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" />
+                                    </svg>
+                                </span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        ))}
+    </div>
+
+    <Image class="artjog__stacked-logo" src={stackedLogo} alt="" />
+</section>
+
+<style>
+    .artjog {
+        position: relative;
+        isolation: isolate;
+        container-type: inline-size;
+        overflow: clip;
+        aspect-ratio: 16 / 9;
+        background: #f5f0ed;
+        color: #161110;
+    }
+
+    .artjog__background {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+    }
+
+    .artjog__intro {
+        position: absolute;
+        top: 10.37%;
+        left: 4.17%;
+        width: 45.83%;
+    }
+
+    .artjog__intro h2 {
+        display: flex;
+        align-items: center;
+        gap: 0.6em;
+        margin: 0 0 2.5cqw;
+        font: 400 2.6cqw/1 "Atsiri Sans", sans-serif;
+        word-spacing: 0.46em;
+    }
+
+    .artjog__intro h2 img {
+        width: 6.51cqw;
+        height: auto;
+    }
+
+    .artjog__intro p {
+        margin: 0;
+        font: 400 1.56cqw/1.3 "Suisse Intl", sans-serif;
+        text-align: justify;
+    }
+
+    .artjog__galleries {
+        position: absolute;
+        inset: 10.09% 5.68% auto 54.58%;
+        display: grid;
+        gap: 1.35cqw;
+    }
+
+    .artjog__gallery {
+        display: grid;
+        gap: 0.78cqw;
+    }
+
+    .artjog__year {
+        position: relative;
+        isolation: isolate;
+        box-sizing: border-box;
+        display: flex;
+        align-items: baseline;
+        justify-content: flex-end;
+        gap: 0.65cqw;
+        width: calc((100% - 0.52cqw) / 3);
+        height: 4.17cqw;
+        padding: 0.68cqw 0.65cqw 0;
+        margin: 0 0 0 auto;
+        font: 400 1.56cqw/1 "Suisse Intl", sans-serif;
+    }
+
+    .artjog__paper {
+        position: absolute;
+        z-index: -1;
+        top: -4.2%;
+        left: -12.16%;
+        width: 124.31%;
+        height: auto;
+        pointer-events: none;
+    }
+
+    .artjog__wordmark {
+        width: 6.51cqw;
+        height: auto;
+    }
+
+    .artjog__photos {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.26cqw;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .artjog__frame {
+        position: relative;
+        display: block;
+        aspect-ratio: 501 / 634;
+        color: #591917;
+        outline-offset: -2px;
+    }
+
+    /* Each export contains the same frame and transparent padding for its shadow. */
+    .artjog__photo {
+        position: absolute;
+        top: -3.155%;
+        left: -22.355%;
+        width: 144.91%;
+        max-width: none;
+        height: auto;
+        pointer-events: none;
+    }
+
+    .artjog__open {
+        position: absolute;
+        inset: auto 4.5% 3.5% auto;
+        display: flex;
+        align-items: center;
+        gap: 0.25em;
+        padding: 0.28em 0.45em;
+        background: #fff;
+        color: #591917;
+        font: 600 clamp(0.6875rem, 0.85cqw, 1rem)/1.2 "Suisse Intl", sans-serif;
+    }
+
+    .artjog__open svg {
+        width: 1em;
+        height: 1em;
+    }
+
+    .artjog__frame:focus-visible {
+        outline: 3px solid #591917;
+    }
+
+    .artjog__frame:is(:focus-visible, :active) .artjog__open {
+        background: #591917;
+        color: #fff;
+    }
+
+    .artjog__stacked-logo {
+        position: absolute;
+        bottom: 12.04%;
+        left: 23.5%;
+        width: 17.37%;
+        height: auto;
+        pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .artjog__frame:hover .artjog__open {
+            background: #591917;
+            color: #fff;
+        }
+
+        .artjog__frame:hover .artjog__photo {
+            filter: brightness(1.06);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .artjog__photo {
+            transition: filter 170ms ease-out;
+        }
+
+        .artjog__open {
+            transition: background-color 170ms ease-out, color 170ms ease-out;
+        }
+    }
+
+    @media (max-width: 820px) {
+        .artjog {
+            aspect-ratio: auto;
+            padding: 2.75rem 6% 2.5rem;
+        }
+
+        .artjog__background {
+            object-fit: cover;
+        }
+
+        .artjog__intro,
+        .artjog__galleries,
+        .artjog__stacked-logo {
+            position: relative;
+            inset: auto;
+            width: auto;
+        }
+
+        .artjog__intro h2 {
+            margin-bottom: 1.25rem;
+            font-size: clamp(1.6rem, 6cqw, 2.6rem);
+            word-spacing: normal;
+        }
+
+        .artjog__intro h2 img {
+            width: clamp(4.25rem, 16cqw, 6.5rem);
+        }
+
+        .artjog__intro p {
+            max-width: 62ch;
+            text-align: start;
+            font-size: 1rem;
+        }
+
+        .artjog__galleries {
+            margin-top: 2.5rem;
+            gap: 1.75rem;
+        }
+
+        .artjog__gallery {
+            gap: 0.6rem;
+        }
+
+        .artjog__year {
+            gap: 0.4rem;
+            width: 8.25rem;
+            height: 2.65rem;
+            padding: 0.43rem 0.42rem 0;
+            font-size: 1rem;
+        }
+
+        .artjog__wordmark {
+            width: 4.25rem;
+        }
+
+        .artjog__photos {
+            gap: 0.6rem;
+        }
+
+        .artjog__stacked-logo {
+            display: block;
+            width: 9rem;
+            height: auto;
+            margin: 2rem auto 0;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .artjog__photos {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+</style>

@@ -1,0 +1,296 @@
+---
+import { Image } from "astro:assets";
+import background from "../assets/images/pestapora/background.png";
+import logo from "../assets/images/pestapora/logo-pespor.png";
+import storiesBasket from "../assets/images/pestapora/keranjang.png";
+import storyOne from "../assets/images/pestapora/stories-1.png";
+import storyTwo from "../assets/images/pestapora/stories-2.png";
+import storyThree from "../assets/images/pestapora/stories-3.png";
+import storyFour from "../assets/images/pestapora/stories-4.png";
+import storiesSticker from "../assets/images/pestapora/text-stories.png";
+import feedsSticker from "../assets/images/pestapora/text-feeds.png";
+import feedsBase from "../assets/images/pestapora/base-feeds.png";
+import feedOne from "../assets/images/pestapora/feed-1.png";
+import feedTwoCover from "../assets/images/pestapora/feed-2-1.png";
+import feedTwoSlushie from "../assets/images/pestapora/feed-2-2.png";
+import feedTwoBooth from "../assets/images/pestapora/feed-2-3.png";
+
+const links = [
+    { id: "stories", label: "Stories archive", platform: "Google Drive", url: "https://drive.google.com/drive/folders/1ZGgOXlF6s8tgL2xE_aZfSTBl0PzIk-9f" },
+    { id: "launch", label: "Body mist launch", platform: "Instagram", url: "https://www.instagram.com/p/Dc8Y8CZJFJA/" },
+    { id: "recap", label: "Festival recap", platform: "Instagram", url: "https://www.instagram.com/p/Dd_U9cUkWjb/?img_index=1" },
+];
+
+// Origins of the individual frames on the basket export's pixel grid.
+const storyFrames = [
+    { image: storyOne, x: 260, y: 513 },
+    { image: storyTwo, x: 710, y: 418 },
+    { image: storyThree, x: 1000, y: 208 },
+    { image: storyFour, x: 1342, y: 594 },
+];
+
+// Layer positions and widths on the original collage export grid.
+const feedLayers = [
+    { image: feedsBase, x: 171, y: 0, width: 557 },
+    { image: feedTwoCover, x: 529, y: 131, width: 262, post: "recap" },
+    { image: feedTwoBooth, x: 472, y: 473, width: 328, post: "recap" },
+    { image: feedTwoSlushie, x: 28, y: 570, width: 343, post: "recap" },
+    { image: feedOne, x: 239, y: 99, width: 254, post: "launch" },
+    { image: feedsSticker, x: 0, y: 492, width: 272 },
+];
+---
+
+<section id="pestapora" class="pestapora" aria-labelledby="pestapora-title">
+    <Image class="pestapora__paper" src={background} alt="" width={1920} />
+
+    <div class="pestapora__intro">
+        <h2 id="pestapora-title" aria-label="ATSIRI at Pestapora">
+            <span>ATSIRI at</span>
+            <Image src={logo} alt="" />
+        </h2>
+        <p>
+            During three days at Pestapora, I created and published real-time Instagram Stories
+            to capture the booth's daily activities and promote Atsiri's slushies and body mists. I
+            also handled photo and video documentation for the Instagram feed recap,
+            capturing the atmosphere and highlights of Atsiri's presence at the festival.
+        </p>
+        <ul class="pestapora__links" role="list" aria-label="Pestapora project links">
+            {links.map(({ id, label, platform, url }) => (
+                <li>
+                    <a href={url} data-project-link={id} target="_blank" rel="noopener noreferrer" aria-label={`${label} on ${platform} (opens in a new tab)`}>
+                        <span class="pestapora__label">{label} <span aria-hidden="true">↗</span></span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </div>
+
+    <div class="pestapora__stories" role="img" aria-label="Festival Stories showing the Atsiri booth, products and visitors">
+        <div class="pestapora__stories-art">
+            <Image class="pestapora__stories-basket" src={storiesBasket} alt="" />
+            {storyFrames.map(({ image, x, y }) => (
+                <Image src={image} alt="" data-highlight="stories" style={{
+                    left: `${100 * x / storiesBasket.width}%`,
+                    top: `${100 * y / storiesBasket.height}%`,
+                    width: `${100 * image.width / storiesBasket.width}%`,
+                }} />
+            ))}
+        </div>
+        <Image class="pestapora__stories-sticker" src={storiesSticker} alt="" />
+    </div>
+
+    <div class="pestapora__feeds" role="img" aria-label="Instagram feed artwork for the body mist launch and festival recap, arranged around a September calendar">
+        {feedLayers.map(({ image, x, y, width, post }) => (
+            <Image src={image} alt="" data-highlight={post} style={{
+                left: `${x / 8.1}%`,
+                top: `${y / 10.8}%`,
+                width: `${width / 8.1}%`,
+            }} />
+        ))}
+    </div>
+</section>
+
+<style>
+    .pestapora {
+        position: relative;
+        isolation: isolate;
+        container-type: inline-size;
+        aspect-ratio: 16 / 9;
+        overflow: clip;
+        background: #70c8eb;
+        color: #101c24;
+    }
+
+    .pestapora__paper {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .pestapora__intro {
+        position: absolute;
+        z-index: 1;
+        inset: 7% auto auto 4.17%;
+        width: 58.5%;
+    }
+
+    .pestapora__intro h2 {
+        display: flex;
+        align-items: center;
+        gap: 0.25em;
+        margin: 0 0 2.65cqw;
+        font: 400 2.55cqw/1 "Atsiri Sans", sans-serif;
+    }
+
+    .pestapora__intro h2 img {
+        width: 22.14cqw;
+        height: auto;
+    }
+
+    .pestapora__intro p {
+        margin: 0;
+        font: 400 max(1rem, 1.56cqw)/1.3 "Suisse Intl", sans-serif;
+    }
+
+    .pestapora__links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0 0.65rem;
+        margin: 0.55rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .pestapora__links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: inherit;
+        text-underline-offset: 0.2em;
+        font: 400 clamp(1rem, 1.19cqw, 1.5rem)/1.2 "Ugly Dave", cursive;
+    }
+
+    .pestapora__links a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+    .pestapora__label {
+        display: block;
+        padding: 0.31em 0.52em;
+        background: #fff6df;
+        box-shadow: 0 2px 4px rgb(16 28 36 / 18%);
+        text-decoration: underline;
+    }
+
+    .pestapora__label span {
+        font-family: "Suisse Intl", sans-serif;
+    }
+
+    .pestapora__links a:is(:hover, :focus-visible, :active) .pestapora__label {
+        background: #fff;
+    }
+
+    .pestapora__stories,
+    .pestapora__feeds {
+        position: absolute;
+    }
+
+    .pestapora__stories {
+        left: 7.81%;
+        top: 32.87%;
+        width: 50%;
+        aspect-ratio: 960 / 720;
+    }
+
+    .pestapora__feeds {
+        left: 56.77%;
+        top: 0;
+        width: 42.19%;
+        aspect-ratio: 810 / 1080;
+    }
+
+    .pestapora__stories img,
+    .pestapora__feeds img {
+        position: absolute;
+        height: auto;
+    }
+
+    .pestapora__stories-art {
+        position: absolute;
+        width: 109.95%;
+        left: 6.25%;
+        top: 0;
+        aspect-ratio: 2111 / 1472;
+    }
+
+    .pestapora__stories-basket {
+        width: 100%;
+    }
+
+    .pestapora__stories-sticker {
+        width: 34.27%;
+        left: 0.8%;
+        top: 26.8%;
+    }
+
+    .pestapora:has([data-project-link="stories"]:is(:hover, :focus-visible, :active)) [data-highlight="stories"],
+    .pestapora:has([data-project-link="launch"]:is(:hover, :focus-visible, :active)) [data-highlight="launch"],
+    .pestapora:has([data-project-link="recap"]:is(:hover, :focus-visible, :active)) [data-highlight="recap"] {
+        filter: drop-shadow(0 3px 5px rgb(16 28 36 / 42%)) brightness(1.08);
+        --lift: -6px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .pestapora__links a:is(:hover, :focus-visible, :active) .pestapora__label {
+            animation: pestapora-lift 170ms steps(1, end) both;
+            --lift: -3px;
+        }
+
+        [data-highlight] {
+            transform: translateY(var(--lift, 0));
+            transition: transform 170ms steps(2, end);
+        }
+    }
+
+    @keyframes pestapora-lift {
+        55% { transform: translateY(calc(var(--lift) / 2)); }
+        to { transform: translateY(var(--lift)) rotate(-2deg); }
+    }
+
+    @media (max-width: 860px) {
+        .pestapora {
+            aspect-ratio: auto;
+            padding: clamp(1.25rem, 6vw, 3rem);
+        }
+
+        .pestapora__paper {
+            object-position: center top;
+        }
+
+        .pestapora__intro,
+        .pestapora__stories,
+        .pestapora__feeds {
+            position: relative;
+            inset: auto;
+            width: 100%;
+        }
+
+        .pestapora__intro h2 {
+            margin-bottom: 1rem;
+            font-size: clamp(1.25rem, 5cqw, 2.25rem);
+            white-space: nowrap;
+        }
+
+        .pestapora__intro h2 img {
+            width: min(55cqw, 20rem);
+        }
+
+        .pestapora__intro p {
+            max-width: 62ch;
+        }
+
+        .pestapora__links {
+            display: grid;
+            justify-items: start;
+        }
+
+        .pestapora__stories {
+            width: min(100%, 35rem);
+            margin: 0.35rem auto 0;
+        }
+
+        .pestapora__stories-art {
+            left: 1%;
+        }
+
+        .pestapora__feeds {
+            width: min(100%, 29rem);
+            margin: 0 auto;
+        }
+    }
+</style>

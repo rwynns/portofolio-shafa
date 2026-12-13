@@ -1,0 +1,192 @@
+---
+import { Image } from "astro:assets";
+import paper from "../assets/images/background.png";
+
+// Glyph centers, font sizes, and paper widths on the reference's design grid.
+const rows = [
+    [
+        { glyph: "I", x: 409, y: 185, size: 305, paper: 48, angle: 10 },
+        { glyph: "N", x: 575, y: 210, size: 205, paper: 35, angle: -12 },
+        { glyph: "S", x: 765, y: 240, size: 300, paper: 42, angle: 2 },
+        { glyph: "I", x: 962, y: 215, size: 236, paper: 46, angle: -2 },
+        { glyph: "G", x: 1120, y: 211, size: 205, paper: 36, angle: -3 },
+        { glyph: "H", x: 1317, y: 190, size: 258, paper: 51, angle: -12 },
+        { glyph: "T", x: 1510, y: 200, size: 232, paper: 35, angle: 8 },
+    ],
+    [
+        { glyph: "I", x: 328, y: 531, size: 274, paper: 42, angle: -6 },
+        { glyph: "N", x: 477, y: 525, size: 204, paper: 32, angle: 3 },
+        { glyph: "S", x: 637, y: 575, size: 242, paper: 34, angle: 1 },
+        { glyph: "T", x: 768, y: 508, size: 238, paper: 34, angle: 8 },
+        { glyph: "A", x: 908, y: 554, size: 233, paper: 33, angle: -15 },
+        { glyph: "G", x: 1068, y: 524, size: 205, paper: 39, angle: -3 },
+        { glyph: "R", x: 1226, y: 503, size: 224, paper: 34, angle: 3 },
+        { glyph: "A", x: 1368, y: 541, size: 228, paper: 33, angle: 2 },
+        { glyph: "M", x: 1544, y: 544, size: 246, paper: 34, angle: -2 },
+    ],
+];
+
+import { accounts } from "../data/instagramAccounts";
+---
+
+<section
+    id="instagram-insight"
+    class="insight-cover"
+    aria-labelledby="instagram-insight-heading"
+    data-cutout-animation
+>
+    <Image class="insight-cover__paper" src={paper} alt="" width={1920} />
+    <div class="insight-cover__content">
+        <h2
+            id="instagram-insight-heading"
+            class="insight-cover__title"
+            aria-label="Insight Instagram"
+        >
+            {rows.flat().map(({ glyph, x, y, size, paper, angle }) => (
+                <span
+                    class="insight-cover__letter"
+                    aria-hidden="true"
+                    style={{
+                        "--x": x,
+                        "--y": y,
+                        "--size": size,
+                        "--paper": paper,
+                        "--angle": `${angle}deg`,
+                    }}
+                >{glyph}</span>
+            ))}
+        </h2>
+
+        <ul class="insight-cover__accounts" role="list">
+            {accounts.map(({ slug, handle }) => (
+                <li>
+                    <a href={`#instagram-${slug}`}>
+                        @{handle}
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </div>
+</section>
+
+<style>
+    .insight-cover {
+        position: relative;
+        isolation: isolate;
+        container-type: size;
+        display: grid;
+        place-items: center;
+        height: 100svh;
+        overflow: clip;
+        background: #efeeeb;
+    }
+
+    .insight-cover__paper {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .insight-cover__content {
+        --unit: min(calc(100cqw / 1920), calc(100cqh / 1080));
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        width: 100%;
+    }
+
+    .insight-cover__title {
+        position: relative;
+        width: calc(1920 * var(--unit));
+        height: calc(710 * var(--unit));
+        margin: 0;
+        color: #eea117;
+        font: 400 1rem/1 "Alphakind", sans-serif;
+    }
+
+    .insight-cover__letter {
+        --shift-x: -10;
+        --shift-y: 14;
+        --turn: -9deg;
+        position: absolute;
+        top: calc(var(--y) * var(--unit));
+        left: calc(var(--x) * var(--unit));
+        font-size: calc(var(--size) * var(--unit));
+        text-box: trim-both cap alphabetic;
+        transform: translate(-50%, -50%) rotate(var(--angle));
+        -webkit-text-stroke: calc(2 * var(--paper) * var(--unit)) #fff;
+        paint-order: stroke fill;
+    }
+
+    .insight-cover__letter:nth-child(even) {
+        --shift-x: 9;
+        --shift-y: -13;
+        --turn: 10deg;
+    }
+
+    .insight-cover__letter:nth-child(3n) {
+        --shift-x: 3;
+        --turn: 6deg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .insight-cover[data-ready] .insight-cover__letter {
+            animation: insight-cutout-poses 1.2s steps(1, end) infinite paused;
+        }
+
+        .insight-cover[data-playing] .insight-cover__letter {
+            animation-play-state: running;
+        }
+    }
+
+    @keyframes insight-cutout-poses {
+        50% {
+            transform: translate(
+                    calc(-50% + var(--shift-x) * var(--unit)),
+                    calc(-50% + var(--shift-y) * var(--unit))
+                )
+                rotate(calc(var(--angle) + var(--turn)));
+        }
+    }
+
+    .insight-cover__accounts {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.2em 0.55em;
+        max-width: 92cqw;
+        margin: calc(44 * var(--unit)) 0 0;
+        padding: 0;
+        list-style: none;
+        color: #111;
+        font: 400 clamp(1rem, calc(43 * var(--unit)), 3rem)/1.2 "Ugly Dave", cursive;
+    }
+
+    .insight-cover__accounts a {
+        color: inherit;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+    }
+
+    .insight-cover__accounts a:is(:hover, :focus-visible, :active) {
+        background-color: rgb(246 185 50 / 35%);
+    }
+
+    .insight-cover__accounts a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+    }
+
+    @media (max-aspect-ratio: 6/5) {
+        .insight-cover__content {
+            --unit: min(calc(100cqw / 1570), calc(100cqh / 1080));
+        }
+
+        .insight-cover__accounts {
+            margin-top: max(1.25rem, calc(44 * var(--unit)));
+        }
+    }
+</style>

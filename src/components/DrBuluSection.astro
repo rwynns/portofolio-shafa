@@ -1,0 +1,279 @@
+---
+import { Image } from "astro:assets";
+import background from "../assets/images/dr-bulu/dr-bulu-background.png";
+import bridge from "../assets/images/dr-bulu/dr-bulu-bridge-scene.png";
+import cat from "../assets/images/dr-bulu/dr-bulu-cat-eyes-open.png";
+import catTree from "../assets/images/dr-bulu/dr-bulu-cat-tree.png";
+import floor from "../assets/images/dr-bulu/dr-bulu-floor.png";
+import litterbox from "../assets/images/dr-bulu/dr-bulu-marketplace-01.png";
+import veco from "../assets/images/dr-bulu/dr-bulu-marketplace-02.png";
+import wormi from "../assets/images/dr-bulu/dr-bulu-marketplace-03.png";
+import dinosaur from "../assets/images/dr-bulu/dr-bulu-instagram-01.png";
+import sickCat from "../assets/images/dr-bulu/dr-bulu-instagram-02.png";
+import kitten from "../assets/images/dr-bulu/dr-bulu-instagram-03.png";
+
+// Card and heading positions on the 1920 × 1080 reference.
+const groups = [
+    {
+        name: "Marketplace", destination: "Drive", headingX: 489, headingTilt: 5,
+        posts: [
+            { image: litterbox, label: "Litterbox product video", x: 613, y: 721, url: "https://drive.google.com/file/d/1CrJB_NrHKoSH2bcktXK-29QLg-kKn1oK/view" },
+            { image: veco, label: "How to use Veco", x: 801, y: 735, url: "https://drive.google.com/file/d/18mn1NCT7h1CdWAJ_C2cnCL1VG93Fb0Az/view" },
+            { image: wormi, label: "Wormi product video", x: 976, y: 711, url: "https://drive.google.com/file/d/1ndlxYmomuWK-Mk5Au545C2MYJRHBd0ux/view" },
+        ],
+    },
+    {
+        name: "Instagram", destination: "Instagram", headingX: 1244, headingTilt: -4,
+        posts: [
+            { image: dinosaur, label: "Dinosaurus", x: 1234, y: 707, url: "https://www.instagram.com/reel/DVs8mWxmFj1/" },
+            { image: sickCat, label: "What Mom thinks when I'm sick", x: 1420, y: 694, url: "https://www.instagram.com/reel/DWbF49miZVu/" },
+            { image: kitten, label: "Mom, can I see my kitten videos?", x: 1625, y: 700, url: "https://www.instagram.com/reel/DXT6aBQjODo/" },
+        ],
+    },
+];
+---
+
+<section id="dr-bulu" class="dr-bulu" aria-labelledby="dr-bulu-title">
+    <Image class="dr-bulu__background" src={background} alt="" width={1920}
+        widths={[768, 1280, 1920, 2560]} sizes="100vw" />
+    <Image class="dr-bulu__floor" src={floor} alt="" width={1920} />
+    <Image class="dr-bulu__bridge" src={bridge} alt="" width={1920} />
+    <Image class="dr-bulu__cat" src={cat} alt="" />
+    <Image class="dr-bulu__cat-tree" src={catTree} alt="" />
+
+    <div class="dr-bulu__intro">
+        <h2 id="dr-bulu-title">Dr Bulu</h2>
+        <p>
+            During my three months with Dr Bulu, a brand offering products for pets,
+            I created 20 Reels every month. My content ranged from product showcases
+            to relatable cat memes, combining useful product information with a little humor.
+            The idea was simple: making content that felt fun, familiar, and enjoyable
+            for fellow pet lovers.
+        </p>
+    </div>
+
+    <div class="dr-bulu__galleries">
+        {groups.map(({ name, destination, headingX, headingTilt, posts }) => (
+            <div class="dr-bulu__group">
+                <h3 class="dr-bulu__group-title" id={`dr-bulu-${name.toLowerCase()}`} style={{
+                    "--heading-left": `${100 * headingX / 1920}%`,
+                    "--heading-tilt": `${headingTilt}deg`,
+                }}>{name}</h3>
+                <ul class="dr-bulu__posts" role="list" aria-labelledby={`dr-bulu-${name.toLowerCase()}`}>
+                    {posts.map(({ image, label, x, y, url }) => (
+                        <li style={{
+                            "--left": `${100 * x / 1920}%`,
+                            "--top": `${100 * y / 1080}%`,
+                            "--width": `${100 * image.width / 3840}%`,
+                        }}>
+                            <a class="dr-bulu__post" href={url} target="_blank" rel="noopener noreferrer"
+                                aria-label={`${label} on ${destination} (opens in a new tab)`}>
+                                <span class="dr-bulu__cover">
+                                    <Image src={image} alt="" />
+                                    <span class="dr-bulu__destination" aria-hidden="true">
+                                        {destination}
+                                        <svg viewBox="0 0 16 16" fill="none">
+                                            <path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" />
+                                        </svg>
+                                    </span>
+                                </span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        ))}
+    </div>
+</section>
+
+<style>
+    .dr-bulu {
+        position: relative;
+        isolation: isolate;
+        container-type: inline-size;
+        overflow: clip;
+        aspect-ratio: 16 / 9;
+        background: #f4f1ee;
+        color: #141118;
+    }
+
+    .dr-bulu__background,
+    .dr-bulu__floor,
+    .dr-bulu__bridge,
+    .dr-bulu__cat,
+    .dr-bulu__cat-tree {
+        position: absolute;
+        height: auto;
+        pointer-events: none;
+    }
+
+    .dr-bulu__background {
+        inset: 0;
+        z-index: -2;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .dr-bulu__floor {
+        bottom: 0;
+        left: 0;
+        width: 96.33%;
+        z-index: -1;
+    }
+
+    .dr-bulu__bridge { top: 3.5%; left: 8%; width: 89.12%; }
+    .dr-bulu__cat { top: 14.1%; left: 44.2%; width: 7.42%; }
+    .dr-bulu__cat-tree { bottom: 2.7%; left: 6.8%; width: 20.86%; }
+
+    .dr-bulu__intro {
+        position: absolute;
+        top: 32.5%;
+        left: 37.65%;
+        right: 4.2%;
+    }
+
+    .dr-bulu__intro h2 {
+        margin: 0 0 1.9cqw;
+        font: 700 2.6cqw/1.1 "Suisse Intl", sans-serif;
+        text-align: end;
+    }
+
+    .dr-bulu__intro p {
+        margin: 0;
+        font: 400 1.56cqw/1.5 "Suisse Intl", sans-serif;
+    }
+
+    .dr-bulu__group-title {
+        position: absolute;
+        z-index: 2;
+        bottom: 5%;
+        left: var(--heading-left);
+        margin: 0;
+        padding: 0.45em 0.73em;
+        border-radius: 2em;
+        background: #53517e;
+        color: #fff;
+        font: 700 1.56cqw/1 "Suisse Intl", sans-serif;
+        transform: rotate(var(--heading-tilt));
+        pointer-events: none;
+    }
+
+    .dr-bulu__posts {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .dr-bulu__posts li {
+        position: absolute;
+        inset: var(--top) auto auto var(--left);
+        width: var(--width);
+    }
+
+    .dr-bulu__posts li:focus-within {
+        z-index: 3;
+    }
+
+    .dr-bulu__post,
+    .dr-bulu__cover {
+        display: block;
+    }
+
+    .dr-bulu__post:focus-visible {
+        outline: 2px solid #403d70;
+        outline-offset: 3px;
+    }
+
+    .dr-bulu__cover {
+        position: relative;
+        pointer-events: none;
+    }
+
+    .dr-bulu__cover img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .dr-bulu__destination {
+        position: absolute;
+        top: 10%;
+        right: 12%;
+        display: flex;
+        align-items: center;
+        gap: 0.3em;
+        padding: 0.35em 0.5em;
+        background: #fff;
+        color: #403d70;
+        font: 600 clamp(0.6875rem, 0.78cqw, 0.9375rem)/1.2 "Suisse Intl", sans-serif;
+    }
+
+    .dr-bulu__destination svg { width: 1em; height: 1em; }
+
+    .dr-bulu__post:is(:focus-visible, :active) .dr-bulu__destination {
+        background: #403d70;
+        color: #fff;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .dr-bulu__posts li:hover { z-index: 3; }
+        .dr-bulu__post:hover .dr-bulu__destination { background: #403d70; color: #fff; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+        .dr-bulu__cover { transition: transform 160ms ease-out; }
+        .dr-bulu__post:hover .dr-bulu__cover { transform: translateY(-4px); }
+    }
+
+    @media (max-width: 860px) {
+        .dr-bulu {
+            aspect-ratio: auto;
+            padding: clamp(6rem, 21vw, 10rem) 6% 6vw;
+        }
+
+        .dr-bulu__floor { width: 100%; }
+        .dr-bulu__bridge { top: 1rem; left: 5%; width: 90%; }
+        .dr-bulu__cat { top: calc(1rem + 5.35vw); left: 41.5%; width: 7.5%; }
+        .dr-bulu__cat-tree { left: auto; right: 6%; bottom: 3vw; width: 26%; }
+
+        .dr-bulu__intro { position: static; }
+        .dr-bulu__intro h2 {
+            margin-bottom: 0.85rem;
+            font-size: clamp(1.8rem, 6cqw, 2.6rem);
+            text-align: start;
+        }
+        .dr-bulu__intro p {
+            max-width: 62ch;
+            font-size: 1rem;
+        }
+
+        .dr-bulu__galleries {
+            position: relative;
+            display: grid;
+            gap: 1.75rem;
+            margin-top: 1.75rem;
+        }
+
+        .dr-bulu__group-title {
+            position: static;
+            width: fit-content;
+            margin-bottom: 0.7rem;
+            font-size: 1rem;
+            transform: none;
+        }
+
+        .dr-bulu__posts {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: start;
+            gap: 0.55rem;
+        }
+
+        .dr-bulu__posts li { position: relative; inset: auto; width: auto; }
+    }
+
+    @media (max-width: 520px) {
+        .dr-bulu__posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+</style>

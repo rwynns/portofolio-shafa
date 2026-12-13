@@ -1,0 +1,770 @@
+---
+import { Image } from "astro:assets";
+import paper from "../assets/images/background.png";
+import portrait from "../assets/images/shafa-2.png";
+import yellowStar from "../assets/images/star-3.png";
+import greenStar from "../assets/images/star-4.png";
+import redStar from "../assets/images/star-5.png";
+import capcutIcon from "../assets/images/tools/tool-1.png";
+import figmaIcon from "../assets/images/tools/tool-2.png";
+import lightroomIcon from "../assets/images/tools/tool-3.png";
+import photoshopIcon from "../assets/images/tools/tool-4.png";
+
+const toolkit = [
+    { src: capcutIcon, name: "CapCut" },
+    { src: figmaIcon, name: "Figma" },
+    { src: lightroomIcon, name: "Adobe Lightroom" },
+    { src: photoshopIcon, name: "Adobe Photoshop" },
+];
+
+const skills = [
+    "Creative Planning",
+    "Photography & Videography",
+    "Event Documentation",
+    "Social Media Management",
+];
+
+const achievements = [
+    "1st Winner Photography Competition at SILAT APIK PTMA 2024",
+    "1st Winner Photography Competition at PhostFest Communication Awards UMY 2024",
+];
+---
+
+<section id="about" class="about" aria-labelledby="about-heading">
+    <h2 id="about-heading" class="sr-only">
+        About Shafana Daffa
+    </h2>
+    <Image
+        class="about__paper"
+        src={paper}
+        alt=""
+        width={1920}
+        loading="lazy"
+        decoding="async"
+    />
+
+    <div class="about__container">
+        <p class="about__bio">
+            Hi! I'm someone who enjoys bringing ideas to life through{" "}
+            <mark class="about__highlight">
+                photography and content creation.
+            </mark>
+            <br class="about__break" />{" "}
+            <mark class="about__highlight">
+                From coming up with ideas, capturing moments behind the camera,
+                to editing and sharing the final content,
+            </mark>{" "}
+            I love being involved in every step of the process.
+            <br class="about__break" /> Previously worked as part of the Social
+            Media team at Rumah Atsiri Indonesia, where{" "}
+            <mark class="about__highlight">
+                I explored photography, content creation, and visual
+                storytelling.
+            </mark>
+            <br class="about__break" /> I believe the best content comes from a
+            mix of curiosity, creativity, and a little bit of fun.
+        </p>
+
+        <div class="about__grid">
+            <div class="about__col about__col--left">
+                <div class="about__block">
+                    <h3 class="about__heading">EDUCATION</h3>
+                    <article class="about__entry">
+                        <h4 class="about__entry-title">
+                            Yogyakarta Muhammadiyah University
+                        </h4>
+                        <p class="about__text">
+                            Bachelor Degree in Communication Science, Majoring
+                            Advertising
+                        </p>
+                        <p class="about__meta">2020 - 2025, GPA 3.78</p>
+                        <p class="about__text">Yogyakarta</p>
+                    </article>
+                </div>
+
+                <div class="about__block">
+                    <h3 class="about__heading">EXPERIENCE</h3>
+                    <article class="about__entry">
+                        <h4 class="about__entry-title">
+                            Rumah Atsiri Indonesia - Social Media Officer
+                        </h4>
+                        <p class="about__meta">Oct 2024 - Oct 2026</p>
+                        <p class="about__desc">
+                            Managed 3 Instagram accounts and 2 TikTok accounts,
+                            overseeing content planning, production, publishing,
+                            and performance monitoring
+                        </p>
+                    </article>
+
+                    <article class="about__entry">
+                        <h4 class="about__entry-title">
+                            Dr Bulu - Social Media Freelance
+                        </h4>
+                        <p class="about__meta">Mar - May 2026</p>
+                        <p class="about__desc">
+                            Produced 20 social media content pieces per month
+                            for Instagram accounts{" "}
+                            <a
+                                class="about__inline-link"
+                                href="https://www.instagram.com/dr.bulu"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                @dr.bulu
+                            </a>
+                            ,{" "}
+                            <a
+                                class="about__inline-link"
+                                href="https://www.instagram.com/kampungbulu.official"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                @kampungbulu.official
+                            </a>
+                            , and{" "}
+                            <a
+                                class="about__inline-link"
+                                href="https://www.instagram.com/kanjeng.ningsih"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                @kanjeng.ningsih
+                            </a>
+                        </p>
+                    </article>
+                </div>
+
+                <div class="about__toolkit">
+                    <h4 class="about__toolkit-title">My Creative Toolkit</h4>
+                    <ul
+                        class="about__tools"
+                        aria-label="Creative software toolkit"
+                    >
+                        {toolkit.map((tool) => (
+                            <li class="about__tool-item">
+                                <Image
+                                    class="about__tool-icon"
+                                    src={tool.src}
+                                    alt={tool.name}
+                                    width={119}
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="about__visual">
+                <div class="about__portrait-frame">
+                    <Image
+                        class="about__star about__star--red"
+                        src={redStar}
+                        alt=""
+                        width={540}
+                        loading="lazy"
+                        decoding="async"
+                    />
+                    <Image
+                        class="about__portrait"
+                        src={portrait}
+                        alt="Shafana Daffa membawa tripod dan tas kamera."
+                        width={1080}
+                        loading="lazy"
+                        decoding="async"
+                    />
+                    <Image
+                        class="about__star about__star--yellow"
+                        src={yellowStar}
+                        alt=""
+                        width={342}
+                        loading="lazy"
+                        decoding="async"
+                    />
+                    <Image
+                        class="about__star about__star--green"
+                        src={greenStar}
+                        alt=""
+                        width={577}
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </div>
+            </div>
+
+            <div class="about__col about__col--right">
+                <div class="about__block">
+                    <h3 class="about__heading">SKILL</h3>
+                    <ul class="about__list about__list--skills">
+                        {skills.map((skill) => (
+                            <li>{skill}</li>
+                        ))}
+                    </ul>
+                </div>
+
+                <div class="about__block">
+                    <h3 class="about__heading">ACHIEVEMENTS</h3>
+                    <ul class="about__list">
+                        {achievements.map((item) => (
+                            <li>{item}</li>
+                        ))}
+                    </ul>
+                </div>
+
+                <div class="about__contact">
+                    <p class="about__contact-lead">You can hit me up on:</p>
+                    <ul class="about__contact-list">
+                        <li>
+                            <a
+                                class="about__contact-link"
+                                href="mailto:shafanadaffa853@gmail.com"
+                                aria-label="Email shafanadaffa853@gmail.com"
+                            >
+                                <svg
+                                    class="about__contact-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <rect
+                                        x="2.5"
+                                        y="4.5"
+                                        width="19"
+                                        height="15"
+                                        rx="2"
+                                        stroke="currentColor"
+                                        stroke-width="1.75"
+                                    />
+                                    <path
+                                        d="M3.5 6.5 12 13l8.5-6.5"
+                                        stroke="currentColor"
+                                        stroke-width="1.75"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                                <span>shafanadaffa853@gmail.com</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                class="about__contact-link"
+                                href="https://www.instagram.com/shafanadaffa"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Instagram shafanadaffa"
+                            >
+                                <svg
+                                    class="about__contact-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <rect
+                                        x="3"
+                                        y="3"
+                                        width="18"
+                                        height="18"
+                                        rx="5"
+                                        stroke="currentColor"
+                                        stroke-width="1.75"
+                                    />
+                                    <circle
+                                        cx="12"
+                                        cy="12"
+                                        r="4"
+                                        stroke="currentColor"
+                                        stroke-width="1.75"
+                                    />
+                                    <circle
+                                        cx="17.25"
+                                        cy="6.75"
+                                        r="1.15"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                                <span>shafanadaffa</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                class="about__contact-link"
+                                href="https://www.tiktok.com/@shafanadaffaa"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="TikTok shafanadaffaa"
+                            >
+                                <svg
+                                    class="about__contact-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
+                                </svg>
+                                <span>shafanadaffaa</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .about {
+        position: relative;
+        isolation: isolate;
+        container-type: size;
+        height: 100svh;
+        overflow: hidden;
+        color: #111;
+        font-family:
+            "Suisse Intl",
+            system-ui,
+            -apple-system,
+            sans-serif;
+    }
+
+    .about__paper {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+    }
+
+    .about__container {
+        --u: min(calc(100cqw / 1920), calc(100cqh / 1080));
+        position: relative;
+        box-sizing: border-box;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: calc(64 * var(--u)) calc(68 * var(--u)) 0;
+    }
+
+    .about__bio {
+        margin: 0 auto calc(34 * var(--u));
+        max-width: min(100%, calc(1760 * var(--u)));
+        text-align: center;
+        font-size: calc(25.5 * var(--u));
+        font-weight: 400;
+        line-height: 1.48;
+        letter-spacing: -0.005em;
+        color: #141414;
+    }
+
+    .about__highlight {
+        background-color: #f6b932;
+        color: inherit;
+        padding: 0.04em 0.24em;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+    }
+
+    .about__grid {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1.07fr) minmax(0, 0.98fr) minmax(
+                0,
+                0.92fr
+            );
+        align-items: stretch;
+        column-gap: calc(28 * var(--u));
+    }
+
+    .about__col {
+        position: relative;
+        z-index: 2;
+        box-sizing: border-box;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: calc(14 * var(--u)) 0 calc(64 * var(--u));
+    }
+
+    .about__col--right {
+        padding-left: calc(22 * var(--u));
+    }
+
+    .about__heading {
+        margin: 0 0 calc(14 * var(--u));
+        font-family: "Ugly Dave", cursive;
+        font-size: calc(42 * var(--u));
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: 0.015em;
+        color: #000;
+    }
+
+    .about__entry + .about__entry {
+        margin-top: calc(24 * var(--u));
+    }
+
+    .about__entry-title {
+        margin: 0 0 0.2em;
+        font-size: calc(22 * var(--u));
+        font-weight: 600;
+        line-height: 1.28;
+        color: #0b0b0b;
+    }
+
+    .about__text,
+    .about__meta,
+    .about__desc {
+        margin: 0;
+        font-size: calc(19.5 * var(--u));
+        line-height: 1.4;
+        color: #161616;
+    }
+
+    .about__text + .about__meta,
+    .about__meta + .about__text,
+    .about__meta + .about__desc {
+        margin-top: 0.22em;
+    }
+
+    .about__meta {
+        font-style: italic;
+    }
+
+    .about__desc {
+        max-width: 44ch;
+    }
+
+    .about__inline-link {
+        color: inherit;
+        cursor: pointer;
+    }
+
+    .about__inline-link:focus-visible {
+        outline: 2px solid #111;
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+    .about__toolkit-title {
+        margin: 0 0 calc(14 * var(--u));
+        font-size: calc(22 * var(--u));
+        font-weight: 600;
+        line-height: 1.3;
+        color: #0b0b0b;
+    }
+
+    .about__tools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(22 * var(--u));
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .about__tool-item {
+        display: flex;
+    }
+
+    .about__tool-icon {
+        display: block;
+        width: calc(58 * var(--u));
+        height: calc(58 * var(--u));
+        object-fit: contain;
+        border-radius: 22%;
+        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.1));
+        transition: transform 180ms ease;
+    }
+
+    .about__tool-item:hover .about__tool-icon {
+        transform: translateY(-2px) scale(1.04);
+    }
+
+    .about__list {
+        margin: 0;
+        padding-left: 1.35em;
+        display: flex;
+        flex-direction: column;
+        gap: calc(12 * var(--u));
+        font-size: calc(20 * var(--u));
+        line-height: 1.42;
+        color: #111;
+    }
+
+    .about__list--skills {
+        font-weight: 500;
+    }
+
+    .about__contact-lead {
+        margin: 0 0 calc(16 * var(--u));
+        font-size: calc(20 * var(--u));
+        line-height: 1.4;
+        color: #111;
+    }
+
+    .about__contact-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: calc(13 * var(--u));
+    }
+
+    .about__contact-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6em;
+        max-inline-size: 100%;
+        min-block-size: 24px;
+        font-size: calc(20 * var(--u));
+        line-height: 1.35;
+        color: #111;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .about__contact-link span {
+        overflow-wrap: anywhere;
+    }
+
+    .about__inline-link,
+    .about__contact-link span {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+    }
+
+    .about__inline-link:is(:hover, :focus-visible, :active),
+    .about__contact-link:is(:hover, :focus-visible, :active) span {
+        background-color: rgba(246, 185, 50, 0.35);
+    }
+
+    .about__contact-link:focus-visible {
+        outline: 2px solid #111;
+        outline-offset: 3px;
+        border-radius: 3px;
+    }
+
+    .about__contact-icon {
+        width: 1.18em;
+        height: 1.18em;
+        flex-shrink: 0;
+    }
+
+    /* Center Collage Composition */
+    .about__visual {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        pointer-events: none;
+    }
+
+    .about__portrait-frame {
+        position: relative;
+        width: calc(540 * var(--u));
+        max-width: 100%;
+        flex-shrink: 0;
+    }
+
+    .about__portrait {
+        position: relative;
+        z-index: 1;
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .about__star {
+        position: absolute;
+        display: block;
+        height: auto;
+    }
+
+    .about__star--red {
+        z-index: 0;
+        top: 40%;
+        left: 59%;
+        width: 50%;
+    }
+
+    .about__star--yellow {
+        z-index: 2;
+        top: 10.5%;
+        left: 11.5%;
+        width: 32%;
+    }
+
+    .about__star--green {
+        z-index: 2;
+        bottom: 1.5%;
+        left: -7%;
+        width: 54%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .about__tool-icon {
+            transition: none;
+        }
+    }
+
+    /* Tablet, portrait-aspect, or very short desktop fallback */
+    @media (max-width: 1023px), (max-aspect-ratio: 6/5), (max-height: 580px) {
+        .about {
+            container-type: inline-size;
+            height: auto;
+            min-height: 100svh;
+        }
+
+        .about__container {
+            height: auto;
+            min-height: 100svh;
+            padding: clamp(2.5rem, 5cqi, 3.75rem) clamp(1.25rem, 4cqi, 2.75rem)
+                0;
+        }
+
+        .about__break {
+            display: none;
+        }
+
+        .about__bio {
+            max-width: 66ch;
+            margin-bottom: 2rem;
+            font-size: clamp(0.975rem, 2.2cqi, 1.2rem);
+            line-height: 1.6;
+        }
+
+        .about__grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: stretch;
+            gap: 2rem clamp(1.5rem, 3.5cqi, 2.75rem);
+        }
+
+        .about__visual {
+            grid-column: 1 / -1;
+            order: -1;
+            height: auto;
+            margin-top: 0.25rem;
+        }
+
+        .about__portrait-frame {
+            width: clamp(16rem, 44cqi, 21rem);
+        }
+
+        .about__col {
+            gap: 1.75rem;
+            padding: 0 0 clamp(2.5rem, 5cqi, 3.5rem);
+        }
+
+        .about__col--right {
+            padding-left: 0;
+        }
+
+        .about__heading {
+            margin-bottom: 0.65rem;
+            font-size: clamp(1.75rem, 3.5cqi, 2.25rem);
+        }
+
+        .about__entry + .about__entry {
+            margin-top: 1.15rem;
+        }
+
+        .about__entry-title,
+        .about__toolkit-title {
+            font-size: 1.05rem;
+        }
+
+        .about__toolkit-title {
+            margin-bottom: 0.75rem;
+        }
+
+        .about__text,
+        .about__meta,
+        .about__desc,
+        .about__list,
+        .about__contact-lead,
+        .about__contact-link {
+            font-size: 0.95rem;
+        }
+
+        .about__list,
+        .about__contact-list {
+            gap: 0.55rem;
+        }
+
+        .about__contact-lead {
+            margin-bottom: 0.7rem;
+        }
+
+        .about__tools {
+            gap: 0.9rem;
+        }
+
+        .about__tool-icon {
+            width: 2.85rem;
+            height: 2.85rem;
+        }
+    }
+
+    /* Mobile layout */
+    @media (max-width: 680px) {
+        .about__container {
+            padding: 2.5rem 1.25rem 0;
+        }
+
+        .about__bio {
+            font-size: 0.95rem;
+            line-height: 1.62;
+            margin-bottom: 1.75rem;
+        }
+
+        .about__grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.75rem;
+        }
+
+        .about__visual {
+            order: 3;
+            margin-top: 0.5rem;
+        }
+
+        .about__portrait-frame {
+            width: min(76vw, 19rem);
+        }
+
+        .about__col {
+            height: auto;
+            justify-content: flex-start;
+            padding-bottom: 0;
+        }
+
+        .about__col--left {
+            order: 1;
+        }
+
+        .about__col--right {
+            order: 2;
+        }
+    }
+</style>

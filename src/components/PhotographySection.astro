@@ -1,0 +1,169 @@
+---
+import { Image } from "astro:assets";
+import paper from "../assets/images/background.png";
+
+const images = import.meta.glob<ImageMetadata>("../assets/images/photography/photo-*.png", {
+    eager: true,
+    import: "default",
+});
+
+// Column numbers preserve the empty spaces in the desktop contact sheet.
+const rows = [
+    [
+        [1, "Breakfast dishes and drinks on a white table"],
+        [2, "Orange marigolds lining a garden path"],
+        [3, "Silhouette in front of illuminated botanical displays"],
+        [5, "Portrait of a woman sitting beneath a tree"],
+        [7, "Brown gift bag beside orange flowers"],
+        [8, "A visitor walking through the Atsiri store"],
+        [9, "A white tote holding products and a marigold"],
+    ],
+    [
+        [1, "Two people on the steps of a greenhouse garden"],
+        [3, "Printed canvas tote on blue pavement"],
+        [4, "Overhead view of two people working at a wooden table"],
+        [5, "Two people posing in front of a greenhouse"],
+        [6, "Portrait in a graphic tee with a blurred passerby"],
+        [8, "A woman leaning toward a pink rose"],
+        [9, "Sample bottles arranged on a pink checkerboard"],
+    ],
+    [
+        [2, "Hands adding garnish to a plated dessert"],
+        [3, "Paints and a flower drawing on a picnic blanket"],
+        [5, "Two people in graphic tees sitting on the grass"],
+        [7, "People beside a yellow van in the countryside"],
+        [8, "A hand holding a pump bottle beneath running water"],
+        [9, "White flowers against a bright blue sky"],
+    ],
+    [
+        [1, "Two people at a window beneath red and white bunting"],
+        [3, "Two people in matching green tees on stone steps"],
+        [4, "A hand holding an orange bottle in sunlight"],
+        [5, "Marigold beds leading toward a white tent"],
+        [6, "A hand holding a purple bottle among purple flowers"],
+        [8, "Participants gathered at a workshop table"],
+        [9, "Aerial view of a pool and a row of exercise mats"],
+    ],
+] as const;
+
+const photos = rows.flatMap((row, rowIndex) =>
+    row.map(([column, alt]) => ({
+        alt,
+        column,
+        row: rowIndex + 1,
+    })),
+).map((photo, index) => ({
+    ...photo,
+    src: images[`../assets/images/photography/photo-${index + 1}.png`],
+}));
+---
+
+<section id="photography" class="photography" aria-label="Photography" lang="en">
+    <Image class="photography__paper" src={paper} alt="" width={1920}
+        widths={[640, 1280, 1920]} sizes="100vw" />
+
+    <ul class="photography__grid" role="list">
+        {photos.map(({ src, alt, column, row }) => (
+            <li style={{ "--photo-column": column, "--photo-row": row }}>
+                <Image src={src} alt={alt} widths={[160, 240, 400]}
+                    sizes="(max-width: 600px) 32vw, (max-width: 900px) 16vw, 10.5vw" />
+            </li>
+        ))}
+    </ul>
+
+    <div class="photography__note">
+        <p>
+            <span class="photography__note-lead">A collection of product, food, lifestyle, and event photographs captured across various projects.
+            My work focuses on details,</span> composition, and visual storytelling to bring each brand's story to life.
+            Using a Sony A6000, two versatile lenses, and a DJI drone, I&nbsp;explore different angles and styles to create engaging visuals.
+        </p>
+    </div>
+</section>
+
+<style>
+    .photography {
+        position: relative;
+        isolation: isolate;
+        container-type: inline-size;
+        background: #f5f5f4;
+        color: #111;
+    }
+
+    .photography__paper {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .photography__grid {
+        display: grid;
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        gap: 0.3cqw;
+        margin: 0;
+        padding: 1.46cqw 1.875cqw 1.3cqw;
+        list-style: none;
+    }
+
+    .photography__grid li {
+        grid-area: var(--photo-row) / var(--photo-column);
+    }
+
+    .photography__grid img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+
+    .photography__note {
+        padding: 2.43cqw 3.07cqw 2.35cqw;
+        background: #ffe4a6;
+        mix-blend-mode: multiply;
+    }
+
+    .photography__note p {
+        margin: 0;
+        font: 400 1.67cqw/1.23 "Suisse Intl", sans-serif;
+        letter-spacing: -0.035em;
+    }
+
+    @media (min-width: 901px) {
+        .photography__note-lead {
+            display: block;
+            text-align-last: justify;
+        }
+    }
+
+    @media (max-width: 900px) {
+        .photography__grid {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 4px;
+            padding: 16px 12px;
+        }
+
+        .photography__grid li {
+            grid-area: auto;
+        }
+
+        .photography__note {
+            padding: 24px 20px 28px;
+        }
+
+        .photography__note p {
+            max-width: 65ch;
+            font-size: clamp(1rem, 2.6cqw, 1.25rem);
+            line-height: 1.45;
+            letter-spacing: -0.015em;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .photography__grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+</style>

@@ -1,16 +1,441 @@
 ---
+import { Image } from "astro:assets";
+import AboutSection from "../components/AboutSection.astro";
+import PersonalSocialMediaSection from "../components/PersonalSocialMediaSection.astro";
+import InstagramInsightCover from "../components/InstagramInsightCover.astro";
+import InstagramAccountSection from "../components/InstagramAccountSection.astro";
+import ProjectWorkCover from "../components/ProjectWorkCover.astro";
+import PestaporaSection from "../components/PestaporaSection.astro";
+import TukuSection from "../components/TukuSection.astro";
+import ArtjogSection from "../components/ArtjogSection.astro";
+import Pim5Section from "../components/Pim5Section.astro";
+import DrBuluSection from "../components/DrBuluSection.astro";
+import PhotographySection from "../components/PhotographySection.astro";
+import ClosingSection from "../components/ClosingSection.astro";
+import { accounts } from "../data/instagramAccounts";
+import PortfolioNav from "../components/PortfolioNav.astro";
+import "../styles/fonts.css";
+import titleFontUrl from "../assets/fonts/Alphakind.otf?url";
+import paper from "../assets/images/background.png";
+import blueStar from "../assets/images/star-1.png";
+import yellowStar from "../assets/images/star-2.png";
+import portrait from "../assets/images/shafa-1.png";
+
+const pageTitle = "Shafana Daffa | Social Media & Creative Portfolio";
+const pageDescription =
+    "Explore Shafana Daffa’s 2026 portfolio of social media campaigns, content creation, and photography, featuring work for Atsiri and other brands.";
+const publicSiteUrl = import.meta.env.PUBLIC_SITE_URL;
+const siteUrl = publicSiteUrl ? new URL(publicSiteUrl) : Astro.site;
+const canonicalUrl = siteUrl && new URL(Astro.url.pathname, siteUrl);
+const shareImageUrl = canonicalUrl && new URL("/share-preview.png", canonicalUrl);
+
+// Frames 113 and 114 share the same cutout centers on the 1920 × 1080 canvas.
+// Each cutout turns around its ink center between the two poses.
+const letters = [
+    {
+        glyph: "P",
+        size: 225,
+        center: [182, 357],
+        angles: [0, 13.4],
+        mobileX: 12,
+    },
+    {
+        glyph: "O",
+        size: 169,
+        center: [312, 478],
+        angles: [0, -22.8],
+        mobileX: 31,
+    },
+    {
+        glyph: "R",
+        size: 225,
+        center: [478, 371],
+        angles: [7.5, -10.1],
+        mobileX: 49,
+    },
+    {
+        glyph: "T",
+        size: 169,
+        center: [617, 464],
+        angles: [-11.1, 15.5],
+        mobileX: 66,
+    },
+    {
+        glyph: "O",
+        size: 225,
+        center: [780, 446],
+        angles: [-11.9, 3],
+        mobileX: 86,
+    },
+    {
+        glyph: "F",
+        size: 225,
+        center: [1194, 684],
+        angles: [9.2, -7.1],
+        mobileX: 13,
+    },
+    {
+        glyph: "O",
+        size: 169,
+        center: [1352, 640],
+        angles: [0.8, 12.2],
+        mobileX: 32,
+    },
+    {
+        glyph: "L",
+        size: 225,
+        center: [1512, 715],
+        angles: [-10.2, 7.4],
+        mobileX: 51,
+    },
+    {
+        glyph: "I",
+        size: 169,
+        center: [1589, 625],
+        angles: [9.2, -5.9],
+        mobileX: 67,
+    },
+    {
+        glyph: "O",
+        size: 225,
+        center: [1738, 713],
+        angles: [-13.2, 93.7],
+        mobileX: 86,
+    },
+] as const;
+
+// Alphakind ink centers in em, measured from the alphabetic baseline.
+const glyphCenters = {
+    P: [0.300, 0.382],
+    O: [0.374, 0.384],
+    R: [0.275, 0.398],
+    T: [0.250, 0.389],
+    F: [0.237, 0.371],
+    L: [0.216, 0.372],
+    I: [0.129, 0.349],
+};
+
+function letterStyle({
+    glyph,
+    size,
+    center: [x, y],
+    angles: [angle, nextAngle],
+    mobileX,
+}: (typeof letters)[number]) {
+    const [inkX, inkY] = glyphCenters[glyph];
+
+    return {
+        "--x": `${x / 19.2}%`,
+        "--y": `${y / 10.8}%`,
+        "--angle": `${angle}deg`,
+        "--next-angle": `${nextAngle}deg`,
+        "--size": size,
+        "--ink-x": `${inkX}em`,
+        "--ink-y": `${inkY}em`,
+        "--mobile-x": `${mobileX}%`,
+    };
+}
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#f5f5f5" />
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        {canonicalUrl && shareImageUrl && (
+            <>
+                <link rel="canonical" href={canonicalUrl.href} />
+                <meta property="og:url" content={canonicalUrl.href} />
+                <meta property="og:image" content={shareImageUrl.href} />
+                <meta property="og:image:type" content="image/png" />
+                <meta property="og:image:width" content="1200" />
+                <meta property="og:image:height" content="630" />
+                <meta
+                    property="og:image:alt"
+                    content="Shafana Daffa holding a potted plant beside the Portofolio lettering."
+                />
+            </>
+        )}
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link
+            rel="preload"
+            href={titleFontUrl}
+            as="font"
+            type="font/otf"
+            crossorigin="anonymous"
+        />
+        <meta name="generator" content={Astro.generator} />
+    </head>
+    <body>
+        <PortfolioNav />
+        <main>
+            <section id="home" class="hero" aria-labelledby="hero-title" data-cutout-animation>
+                <Image
+                    class="hero__paper"
+                    src={paper}
+                    alt=""
+                    width={1920}
+                    loading="eager"
+                />
+                <Image
+                    class="hero__star hero__star--yellow"
+                    src={yellowStar}
+                    alt=""
+                    width={960}
+                    loading="eager"
+                />
+                <Image
+                    class="hero__portrait"
+                    src={portrait}
+                    alt="Shafana Daffa memegang tanaman dalam pot."
+                    width={1440}
+                    priority
+                />
+                <Image
+                    class="hero__star hero__star--blue"
+                    src={blueStar}
+                    alt=""
+                    width={1152}
+                    loading="eager"
+                />
+
+                <h1 id="hero-title" class="hero__title" aria-label="PORTOFOLIO">
+                    {letters.map((letter) => (
+                        <span
+                            class="hero__letter"
+                            style={letterStyle(letter)}
+                            aria-hidden="true"
+                        >
+                            <span class="hero__glyph">{letter.glyph}</span>
+                        </span>
+                    ))}
+                </h1>
+
+                <footer class="hero__captions" lang="en">
+                    <p>Selected Works 2026</p>
+                    <p>Shafana Daffa</p>
+                </footer>
+            </section>
+
+            <AboutSection />
+            <PersonalSocialMediaSection />
+            <InstagramInsightCover />
+            {accounts.map(account => <InstagramAccountSection account={account} />)}
+            <ProjectWorkCover />
+            <PestaporaSection />
+            <TukuSection />
+            <ArtjogSection />
+            <Pim5Section />
+            <DrBuluSection />
+            <PhotographySection />
+        </main>
+        <ClosingSection />
+    </body>
 </html>
+
+<script>
+    async function playCutoutsInView(section: Element) {
+        const images = Array.from(
+            section.querySelectorAll<HTMLImageElement>("img:not([loading='lazy'])"),
+            (image) => image.decode(),
+        );
+        await Promise.allSettled([document.fonts.ready, ...images]);
+        section.setAttribute("data-ready", "");
+
+        const visibleThreshold = Number(section.getAttribute("data-cutout-animation")) || 0.01;
+        let isVisible = false;
+        const updatePlayback = () => {
+            section.toggleAttribute(
+                "data-playing",
+                isVisible && !document.hidden,
+            );
+        };
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const latest = entries.at(-1);
+                if (!latest) return;
+                isVisible = latest.intersectionRatio >= visibleThreshold;
+                updatePlayback();
+            },
+            { threshold: visibleThreshold },
+        );
+        observer.observe(section);
+        document.addEventListener("visibilitychange", updatePlayback);
+    }
+
+    document.querySelectorAll("[data-cutout-animation]").forEach(playCutoutsInView);
+</script>
+
+<style>
+    :global(body) {
+        margin: 0;
+        color: #000;
+        background: #fff;
+    }
+
+    .hero {
+        position: relative;
+        isolation: isolate;
+        container-type: size;
+        height: 100svh;
+        overflow: hidden;
+    }
+
+    .hero__paper {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .hero__star,
+    .hero__portrait {
+        position: absolute;
+        display: block;
+        pointer-events: none;
+    }
+
+    .hero__star--yellow {
+        top: max(6.4%, 84px);
+        left: 40.3%;
+        width: 35.6%;
+        height: auto;
+    }
+
+    .hero__portrait {
+        bottom: 0;
+        left: 53.5%;
+        height: min(88.7%, 100% - 96px);
+        width: auto;
+        transform: translateX(-50%);
+    }
+
+    .hero__star--blue {
+        top: 38.3%;
+        left: 24.6%;
+        width: 35%;
+        height: auto;
+    }
+
+    .hero__title {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        color: #eea117;
+        font:
+            400 1rem/0 "Alphakind",
+            sans-serif;
+        pointer-events: none;
+        --design-unit: calc(100cqw / 1920);
+    }
+
+    .hero__letter {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        font-size: calc(var(--size) * var(--design-unit));
+        transform-origin: 0 0;
+        transform: rotate(var(--angle));
+    }
+
+    .hero[data-ready] .hero__letter {
+        animation: cutout-poses 1.2s steps(1, end) infinite paused;
+    }
+
+    .hero[data-playing] .hero__letter {
+        animation-play-state: running;
+    }
+
+    .hero__glyph {
+        display: block;
+        /* A zero-height Alphakind line has its baseline 0.3735em below the top. */
+        transform: translate(calc(-1 * var(--ink-x)), calc(var(--ink-y) - 0.3735em));
+        -webkit-text-stroke: calc(70 * var(--design-unit)) #fff;
+        paint-order: stroke fill;
+    }
+
+    /* The small O overlaps the P and R cutouts. */
+    .hero__letter:nth-child(2) {
+        z-index: 1;
+    }
+
+    @keyframes cutout-poses {
+        50% {
+            transform: rotate(var(--next-angle));
+        }
+    }
+
+    .hero__captions {
+        position: absolute;
+        inset: auto 5.9% 4%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        justify-content: space-between;
+        align-items: center;
+        font:
+            400 clamp(1rem, 2.083cqw, 3rem)/1 "Ugly Dave",
+            cursive;
+        letter-spacing: -0.017em;
+    }
+
+    .hero__captions p {
+        margin: 0;
+    }
+
+    .hero__captions p:last-child { text-align: right; }
+
+    @media (max-width: 760px), (max-aspect-ratio: 6/5) {
+        .hero { min-height: 590px; }
+        .hero__title {
+            --design-unit: min(0.075cqw, 0.043cqh);
+        }
+
+        .hero__letter {
+            left: var(--mobile-x);
+            top: 21%;
+        }
+
+        .hero__letter:nth-child(n + 6) {
+            top: 73%;
+        }
+
+        .hero__portrait {
+            left: 50%;
+            bottom: 24%;
+            height: min(54cqh, 118cqw);
+        }
+
+        .hero__star--yellow {
+            top: 23%;
+            left: 48%;
+            width: min(49%, 33cqh);
+        }
+
+        .hero__star--blue {
+            top: 46%;
+            left: 2%;
+            width: min(52%, 36cqh);
+        }
+
+        .hero__captions {
+            inset: 4% 5% auto;
+            font-size: clamp(0.875rem, 4.4cqw, 2rem);
+        }
+    }
+    @media (max-height: 740px) and ((max-width: 760px) or (max-aspect-ratio: 6/5)) {
+        .hero__letter:nth-child(n + 6) { top: 69%; }
+        .hero__portrait { bottom: 28%; height: 50cqh; }
+    }
+</style>

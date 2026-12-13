@@ -1,0 +1,370 @@
+---
+import { Image } from "astro:assets";
+import paper from "../assets/images/background.png";
+import yellowStar from "../assets/images/star-3.png";
+import redStar from "../assets/images/star-5.png";
+import instagramPhone from "../assets/images/personal-socmed/mockup-phone-ig.png";
+import tiktokPhone from "../assets/images/personal-socmed/mockup-phone-tiktok.png";
+import bajajPost from "../assets/images/personal-socmed/post-1.png";
+import hikingPost from "../assets/images/personal-socmed/post-2.png";
+import unboxingPost from "../assets/images/personal-socmed/post-3.png";
+
+const posts = [
+    {
+        src: bajajPost,
+        alt: "Pinned video: Riding a bajaj in Solo, 309.3K views.",
+        href: "https://www.tiktok.com/@shafanadaffaa/video/7591171886780894485",
+    },
+    {
+        src: hikingPost,
+        alt: "Pinned video: Hiking from Jobolarangan to Jokolangan, 26.4K views.",
+        href: "https://www.tiktok.com/@shafanadaffaa/video/7600774479077231892",
+    },
+    {
+        src: unboxingPost,
+        alt: "Pinned video: Unboxing a 2 TB Seagate Ultra Touch drive, 12.7K views.",
+        href: "https://www.tiktok.com/@shafanadaffaa/video/7630466104757980424",
+    },
+];
+---
+
+<section id="personal-social-media" class="personal" aria-labelledby="personal-heading" lang="en">
+    <Image class="personal__paper" src={paper} alt="" width={1920} />
+
+    <div class="personal__layout">
+        <header class="personal__intro">
+            <h2 id="personal-heading" class="personal__title">
+                Personal Social Media
+                <span class="personal__handle personal__handle--top-left" aria-hidden="true"></span>
+                <span class="personal__handle personal__handle--top-right" aria-hidden="true"></span>
+                <span class="personal__handle personal__handle--bottom-left" aria-hidden="true"></span>
+                <span class="personal__pointer" aria-hidden="true"></span>
+            </h2>
+            <p class="personal__description">
+                Make personal content on <strong>TikTok (<a href="https://www.tiktok.com/@shafanadaffaa" target="_blank" rel="noopener noreferrer">@shafanadaffaa</a>)</strong>{" "}
+                about my daily life, with fun<br class="personal__break" />{" "}
+                and playful editing. Some of my videos reached the For You Page,<br class="personal__break" />{" "}
+                and one of them got more than 300K views. In total, my videos have 27.9K likes.<br class="personal__break" />{" "}
+                I also have an Instagram <strong>account (<a href="https://www.instagram.com/shafanadaffa" target="_blank" rel="noopener noreferrer">@shafanadaffa</a>)</strong>{" "}
+                with 1.2K followers.
+            </p>
+        </header>
+
+        <div class="personal__collage">
+            <Image class="personal__red" src={redStar} alt="" />
+            <Image class="personal__instagram" src={instagramPhone} alt="Instagram profile @shafanadaffa." />
+            <Image class="personal__tiktok" src={tiktokPhone} alt="TikTok profile @shafanadaffaa." />
+            <Image class="personal__yellow" src={yellowStar} alt="" />
+        </div>
+
+        <ul class="personal__posts" aria-label="Pinned TikTok videos">
+            {posts.map((post) => (
+                <li>
+                    <a
+                        class="personal__post-link"
+                        href={post.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open on TikTok: ${post.alt}`}
+                    >
+                        <Image src={post.src} alt={post.alt} />
+                        <span class="personal__post-arrow" aria-hidden="true"></span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </div>
+</section>
+
+<style>
+    .personal {
+        position: relative;
+        isolation: isolate;
+        container-type: inline-size;
+        display: grid;
+        place-items: center;
+        min-block-size: 100svh;
+        color: #000;
+        font-family: "Suisse Intl", sans-serif;
+    }
+
+    .personal__paper {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .personal__layout {
+        --unit: min(calc(100cqw / 1920), calc(100svh / 1080));
+        --collage-unit: var(--unit);
+        display: grid;
+        grid-template:
+            "collage intro" minmax(calc(505 * var(--unit)), auto)
+            "collage posts" 1fr
+            / calc(672 * var(--unit)) minmax(0, 1fr);
+        box-sizing: border-box;
+        width: calc(1920 * var(--unit));
+        min-height: calc(1080 * var(--unit));
+        padding-inline-end: calc(96 * var(--unit));
+    }
+
+    .personal__intro {
+        grid-area: intro;
+        padding-block-start: calc(130 * var(--unit));
+        padding-block-end: calc(30 * var(--unit));
+    }
+
+    .personal__title {
+        --frame-color: #1596db;
+        --frame-edge: max(1px, calc(3 * var(--unit)));
+        position: relative;
+        inset-inline-start: calc(10 * var(--unit));
+        box-sizing: border-box;
+        width: fit-content;
+        margin: 0 auto calc(22 * var(--unit));
+        padding: calc(10 * var(--unit)) calc(12 * var(--unit)) calc(6 * var(--unit));
+        border: var(--frame-edge) solid var(--frame-color);
+        font: 400 calc(78 * var(--unit))/1.12 "Ugly Dave", cursive;
+        text-align: center;
+    }
+
+    .personal__handle {
+        position: absolute;
+        box-sizing: border-box;
+        inline-size: max(7px, calc(14 * var(--unit)));
+        aspect-ratio: 1;
+        border: 1px solid var(--frame-color);
+        background: #fff;
+    }
+
+    .personal__handle--top-left {
+        inset: 0 auto auto 0;
+        translate: -60% -60%;
+    }
+
+    .personal__handle--top-right {
+        inset: 0 0 auto auto;
+        translate: 60% -60%;
+    }
+
+    .personal__handle--bottom-left {
+        inset: auto auto 0 0;
+        translate: -60% 60%;
+    }
+
+    .personal__pointer {
+        position: absolute;
+        inset: auto 0 0 auto;
+        inline-size: max(20px, calc(38 * var(--unit)));
+        aspect-ratio: 38 / 43;
+        translate: 78% 60%;
+        filter: drop-shadow(2px 4px 3px rgb(0 0 0 / 18%));
+    }
+
+    .personal__pointer::before {
+        content: "";
+        display: block;
+        height: 100%;
+        background: #fbbf37;
+        clip-path: polygon(0 6%, 8% 0, 99% 53%, 96% 61%, 55% 70%, 35% 98%, 26% 100%);
+    }
+
+    .personal__description {
+        margin: 0;
+        padding-inline-start: calc(54 * var(--unit));
+        font-size: calc(30 * var(--unit));
+        line-height: 1.3;
+        letter-spacing: -0.018em;
+        overflow-wrap: anywhere;
+    }
+
+    .personal__description strong {
+        font-weight: 600;
+    }
+
+    .personal__description a {
+        color: inherit;
+        text-underline-offset: 0.12em;
+    }
+
+    .personal__description a:is(:hover, :focus-visible) {
+        background-color: rgb(246 185 50 / 35%);
+    }
+
+    .personal__description a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+    .personal__collage {
+        grid-area: collage;
+        position: relative;
+        min-height: calc(1080 * var(--collage-unit));
+        pointer-events: none;
+    }
+
+    .personal__collage img {
+        position: absolute;
+        display: block;
+        height: auto;
+    }
+
+    .personal__red {
+        left: calc(258 * var(--collage-unit));
+        top: calc(642 * var(--collage-unit));
+        width: calc(428 * var(--collage-unit));
+        transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    .personal__instagram {
+        left: calc(118.5 * var(--collage-unit));
+        top: calc(22.5 * var(--collage-unit));
+        width: calc(426.5 * var(--collage-unit));
+    }
+
+    .personal__tiktok {
+        left: calc(249.5 * var(--collage-unit));
+        top: calc(314.5 * var(--collage-unit));
+        width: calc(403 * var(--collage-unit));
+    }
+
+    .personal__yellow {
+        left: calc(569 * var(--collage-unit));
+        top: calc(323 * var(--collage-unit));
+        width: calc(274 * var(--collage-unit));
+        transform: translate(-50%, -50%) rotate(4.3deg);
+    }
+
+    .personal__posts {
+        grid-area: posts;
+        align-self: start;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: calc(28.5 * var(--unit));
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .personal__post-link {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        color: #111;
+        transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+    }
+
+    .personal__post-link img {
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: transform 250ms ease-out;
+    }
+
+    .personal__post-arrow {
+        position: absolute;
+        inset: clamp(0.3rem, 0.75cqw, 0.9rem) clamp(0.3rem, 0.75cqw, 0.9rem) auto auto;
+        display: grid;
+        place-items: center;
+        width: clamp(1.5rem, 2.5cqw, 2.75rem);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #fbbf37;
+        box-shadow: 0 2px 6px rgb(0 0 0 / 28%);
+        font-size: clamp(0.8rem, 1.35cqw, 1.5rem);
+        transition: background-color 200ms ease-out;
+    }
+
+    .personal__post-arrow::before,
+    .personal__post-arrow::after {
+        content: "";
+        grid-area: 1 / 1;
+        box-sizing: border-box;
+    }
+
+    .personal__post-arrow::before {
+        width: 0.8em;
+        height: 2px;
+        background: currentColor;
+        rotate: -45deg;
+    }
+
+    .personal__post-arrow::after {
+        width: 0.55em;
+        height: 0.55em;
+        border-top: 2px solid currentColor;
+        border-right: 2px solid currentColor;
+        translate: 0.12em -0.12em;
+    }
+
+    .personal__post-link:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+    }
+
+    .personal__post-link:is(:hover, :focus-visible) .personal__post-arrow {
+        background-color: #fff;
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .personal__post-link:hover {
+            transform: translateY(-0.3rem);
+            box-shadow: 0 10px 24px rgb(0 0 0 / 22%);
+        }
+
+        .personal__post-link:hover img {
+            transform: scale(1.045);
+        }
+    }
+
+    @media (max-width: 1023px), (max-aspect-ratio: 6/5), (max-height: 580px) {
+        .personal__layout {
+            --collage-unit: calc(min(100cqw - 2.5rem, 24rem) / 720);
+            grid-template:
+                "intro"
+                "collage"
+                "posts"
+                / minmax(0, 1fr);
+            gap: 1.25rem;
+            width: min(100%, 46rem);
+            min-height: 0;
+            padding: clamp(2.5rem, 8cqw, 4.5rem) 1.25rem;
+        }
+
+        .personal__intro {
+            padding: 0;
+        }
+
+        .personal__title {
+            inset-inline-start: 0;
+            max-width: calc(100% - 1rem);
+            margin-bottom: 1.2rem;
+            padding: 0.3em 0.35em;
+            font-size: clamp(1.6rem, 8cqw, 3.25rem);
+        }
+
+        .personal__description {
+            max-width: 62ch;
+            margin-inline: auto;
+            padding: 0;
+            font-size: clamp(1rem, 2.6cqw, 1.25rem);
+            line-height: 1.45;
+        }
+
+        .personal__break {
+            display: none;
+        }
+
+        .personal__collage {
+            justify-self: center;
+            width: calc(720 * var(--collage-unit));
+        }
+
+        .personal__posts {
+            gap: clamp(0.4rem, 2cqw, 1rem);
+        }
+    }
+</style>
