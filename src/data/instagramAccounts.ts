@@ -63,6 +63,22 @@ export const rumahAtsiri: InstagramAccount = {
     },
     reels: [
         {
+            title: "Valentine at Rumah Atsiri",
+            href: "https://www.instagram.com/reel/DFxNUcQyR63/",
+            image: valentine,
+            alt: "A couple among the flowers and trees at Rumah Atsiri",
+            description: "Filmed and edited a Valentine's Day video showcasing romantic activities couples can enjoy at Rumah Atsiri, creating engaging content that encouraged audiences to visit with their partners.",
+            stats: "43.6K views · 41.6K viewers · 1.2K likes · 71 comments · 748 shares · 194 saves · 4 reposts · 30 follows",
+        },
+        {
+            title: "Aromates Influence: Banda Neira",
+            href: "https://www.instagram.com/p/DVLcYV1D7yy/?img_index=1",
+            image: aromatesInfluence,
+            alt: "Aromates Influence Vol. 6 cover featuring Banda Neira's Ananda Badudu and Sasha",
+            description: "Assisted the team in capturing photo and video content for the Aromates Influence: Banda Neira collaboration, helping produce visuals for Rumah Atsiri's social media.",
+            stats: "26K views · 12.7K viewers · 1.1K likes · 4 comments · 43 shares · 36 saves · 13 reposts · 5 follows · 110 profile visits",
+        },
+        {
             title: "Sabuk Lawu Tour",
             category: "Wellness Program",
             href: "https://www.instagram.com/reel/DA5pHhCArQR/",
@@ -88,19 +104,6 @@ export const rumahAtsiri: InstagramAccount = {
             alt: "Three aerial views of the paths and gardens at Rumah Atsiri",
             description: "Shot and edited a drone journey through Rumah Atsiri using seamless transitions.",
             stats: "10.4K views · 8.9K viewers · 152 likes · 18 shares · 27 saves · 5 reposts · 2 follows",
-        },
-        {
-            title: "Aromates Influence: Banda Neira",
-            href: "https://www.instagram.com/p/DVLcYV1D7yy/?img_index=1",
-            image: aromatesInfluence,
-            alt: "Aromates Influence Vol. 6 cover featuring Banda Neira's Ananda Badudu and Sasha",
-        },
-        {
-            title: "Valentine at Rumah Atsiri",
-            href: "https://www.instagram.com/reel/DFxNUcQyR63/",
-            image: valentine,
-            alt: "A couple among the flowers and trees at Rumah Atsiri",
-            stats: "43.5K views",
         },
     ],
 };
@@ -129,6 +132,14 @@ export const atsiriShop: InstagramAccount = {
             stats: "94.9K views · 70K viewers · 483 likes · 7 comments · 47 shares · 12 saves · 8 reposts",
         },
         {
+            title: "New T-Shirt Designs from Rumah Atsiri",
+            href: "https://www.instagram.com/p/DKrWE0ohJCl/?img_index=1",
+            image: newTshirtDesigns,
+            alt: "Two people wearing the new black Rumah Atsiri T-shirts with botanical illustrations",
+            description: "Photographed the new Rumah Atsiri T-shirt designs and directed the models' poses.",
+            stats: "61.5K views · 61.5K viewers · 519 likes · 29 comments · 35 shares · 44 saves · 2 reposts · 87 profile visits · 6 follows",
+        },
+        {
             title: "The Power of ATSIRI Staff Grip",
             href: "https://www.instagram.com/reel/Ddd6Cz1y4bd/",
             image: staffGrip,
@@ -145,16 +156,12 @@ export const atsiriShop: InstagramAccount = {
             stats: "11.7K views · 11.4K viewers · 361 likes · 6 comments · 26 shares · 17 saves · 2 follows",
         },
         {
-            title: "New T-Shirt Designs from Rumah Atsiri",
-            href: "https://www.instagram.com/p/DKrWE0ohJCl/?img_index=1",
-            image: newTshirtDesigns,
-            alt: "Two people wearing the new black Rumah Atsiri T-shirts with botanical illustrations",
-        },
-        {
             title: "Di Balik Evolusi Aroma Rumah Atsiri",
             href: "https://www.instagram.com/p/DBJGQX-Tk10/?img_index=1",
             image: evolusiAroma,
             alt: "A person walking through grass on the Di Balik Evolusi Aroma Rumah Atsiri cover",
+            description: "Filmed a video about the roadmap of Rumah Atsiri's 100ml perfume.",
+            stats: "345 likes · 15 comments · 5 shares · 2 reposts",
         },
     ],
 };
@@ -176,15 +183,6 @@ export const atsiriGlamping: InstagramAccount = {
     },
     reels: [
         {
-            title: "Facial Acupressure",
-            category: "Wellness Program",
-            href: "https://www.instagram.com/reel/DBdsaYZg7ZR/",
-            image: facialAcupressure,
-            alt: "Hands applying a facial acupressure treatment",
-            description: "Filmed and edited a promotional video introducing ATSIRI's facial acupressure treatment.",
-            stats: "18.6K views · 115 likes · 5 comments · 1 share · 9 saves · 1 repost",
-        },
-        {
             title: "Atsiri Glamping Host",
             category: "9 to 5 episode",
             href: "https://www.instagram.com/reel/DD1nxyDPIof/",
@@ -194,12 +192,13 @@ export const atsiriGlamping: InstagramAccount = {
             stats: "35.4K views · 12K viewers · 934 likes · 15 comments · 102 shares · 113 saves · 1 repost · 7 follows",
         },
         {
-            title: "2 Days & 1 Night at Atsiri Glamping",
-            href: "https://www.instagram.com/reels/DGvFzZFS3it/",
-            image: glampingItinerary,
-            alt: "A notebook showing a two-day itinerary for Atsiri Glamping",
-            description: "Developed the concept, designed the layout, and filmed the background video.",
-            stats: "15.2K views · 13.9K viewers · 150 likes · 1 comment · 158 shares · 112 saves · 1 repost · 15 follows",
+            title: "Facial Acupressure",
+            category: "Wellness Program",
+            href: "https://www.instagram.com/reel/DBdsaYZg7ZR/",
+            image: facialAcupressure,
+            alt: "Hands applying a facial acupressure treatment",
+            description: "Filmed and edited a promotional video introducing ATSIRI's facial acupressure treatment.",
+            stats: "18.6K views · 115 likes · 5 comments · 1 share · 9 saves · 1 repost",
         },
         {
             title: "How to Be Present in Real Time",
@@ -208,6 +207,14 @@ export const atsiriGlamping: InstagramAccount = {
             alt: "A timber walkway with text about taking off headphones and listening to the surroundings",
             description: "Conceptualized, filmed, and edited the video.",
             stats: "17.4K views · 8.6K viewers · 486 likes · 106 shares · 127 saves · 13 reposts · 6 follows · 52 profile visits",
+        },
+        {
+            title: "2 Days & 1 Night at Atsiri Glamping",
+            href: "https://www.instagram.com/reels/DGvFzZFS3it/",
+            image: glampingItinerary,
+            alt: "A notebook showing a two-day itinerary for Atsiri Glamping",
+            description: "Developed the concept, designed the layout, and filmed the background video.",
+            stats: "15.2K views · 13.9K viewers · 150 likes · 1 comment · 158 shares · 112 saves · 1 repost · 15 follows",
         },
         {
             title: "The Moment, The Memory",
