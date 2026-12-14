@@ -192,15 +192,6 @@ export const atsiriGlamping: InstagramAccount = {
             stats: "35.4K views · 12K viewers · 934 likes · 15 comments · 102 shares · 113 saves · 1 repost · 7 follows",
         },
         {
-            title: "Facial Acupressure",
-            category: "Wellness Program",
-            href: "https://www.instagram.com/reel/DBdsaYZg7ZR/",
-            image: facialAcupressure,
-            alt: "Hands applying a facial acupressure treatment",
-            description: "Filmed and edited a promotional video introducing ATSIRI's facial acupressure treatment.",
-            stats: "18.6K views · 115 likes · 5 comments · 1 share · 9 saves · 1 repost",
-        },
-        {
             title: "How to Be Present in Real Time",
             href: "https://www.instagram.com/p/DVgBZdFErcL/?img_index=1",
             image: presentInRealTime,
@@ -223,6 +214,15 @@ export const atsiriGlamping: InstagramAccount = {
             alt: "A split aerial view of a pool with the words The Moment and The Memory",
             description: 'Came up with the concept and edited a post pairing photos ("The Moment") with video ("The Memory").',
             stats: "6.7K views · 3.1K viewers · 153 likes · 11 shares · 8 saves · 1 repost · 16 profile visits",
+        },
+        {
+            title: "Facial Acupressure",
+            category: "Wellness Program",
+            href: "https://www.instagram.com/reel/DBdsaYZg7ZR/",
+            image: facialAcupressure,
+            alt: "Hands applying a facial acupressure treatment",
+            description: "Filmed and edited a promotional video introducing ATSIRI's facial acupressure treatment.",
+            stats: "18.6K views · 115 likes · 5 comments · 1 share · 9 saves · 1 repost",
         },
     ],
 };
